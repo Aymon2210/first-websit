@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aymon Tousif — Tokyo-based Digital Business and Innovation student. Explore systems, operations, data and AI projects through an original railway-inspired portfolio.">
+<meta name="theme-color" content="#152b38">
+<title>Aymon Tousif — A line between people and systems</title>
+<style>
+:root{--paper:#f6f3ec;--white:#fffefa;--ink:#152a36;--muted:#52616a;--rule:#d7d9d1;--blue:#156084;--blue-soft:#e6f0f4;--orange:#af442d;--orange-soft:#f6e8e2;--green:#33705b;--green-soft:#e6eee6;--yellow:#f6cd4b;--radius:3px;--sans:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #b83217;outline-offset:4px}svg{display:block;max-width:100%;height:auto}p{margin:0 0 1em}h1,h2,h3,h4{line-height:1.15;margin:0;letter-spacing:-.04em}small{font-size:.78rem}.shell{max-width:1420px;margin:0 auto;padding-inline:clamp(20px,5vw,84px)}.caps{font:700 .7rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em}.muted{color:var(--muted)}.skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--yellow);padding:12px 20px}.skip:focus{top:6px}
+header{background:var(--ink);color:var(--white);border-bottom:5px solid var(--yellow)}.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;white-space:nowrap}.brand-icon{width:36px;height:36px;border:2px solid var(--white);border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--mono);position:relative}.brand-icon::after{content:"";width:7px;height:7px;background:var(--yellow);border-radius:50%;position:absolute;bottom:4px;right:4px}.brand strong{display:block;font-size:.92rem;letter-spacing:.08em}.brand span:last-child{font:400 .68rem/1.1 var(--mono);color:#c3ccd1;display:block;margin-top:5px}.top-links{display:flex;align-items:center;gap:22px;font-size:.86rem}.top-links a{text-decoration:none;font-weight:700}.top-links a:hover{text-decoration:underline;text-underline-offset:4px}.github-top{background:var(--yellow);color:var(--ink);padding:9px 14px}.icon-arrow{font-size:1.17em;line-height:1;display:inline-block}.local-label{color:#bdc9ce;font:400 .67rem var(--mono);letter-spacing:.08em}
+.hero{padding-block:clamp(28px,3.1vw,48px) 29px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:clamp(28px,4.3vw,62px);align-items:center;border-bottom:1px solid var(--rule)}.hero .overline{display:flex;gap:12px;align-items:center;margin-bottom:20px}.overline .mark{width:26px;height:4px;background:var(--orange)}.hero h1{font-size:clamp(3.15rem,6.4vw,6.75rem);font-weight:800;letter-spacing:-.074em;line-height:.91}.hero h1 em{font-style:normal;color:var(--blue)}.hero h1 .subline{display:block;font-size:.42em;font-weight:700;letter-spacing:-.054em;line-height:1.1;margin-top:13px}.hero-right{padding-bottom:3px}.hero-right h2{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:10px}.hero-right p{color:var(--muted);font-size:.97rem;max-width:48ch;margin-bottom:18px}.meta-sign{border-block:1px solid var(--rule);padding:11px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:.75rem;margin-bottom:16px}.meta-sign b{font-weight:700}.meta-sign .caps{font-size:.64rem;color:var(--muted)}.primary,.secondary{display:inline-flex;align-items:center;justify-content:space-between;gap:17px;padding:11px 15px;text-decoration:none;font-weight:750;font-size:.82rem;border:1px solid transparent;transition:background-color .18s,border-color .18s,color .18s;min-height:44px}.primary{background:var(--ink);color:var(--white)}.primary:hover{background:var(--blue)}.secondary{border-color:var(--ink);color:var(--ink);background:transparent}.secondary:hover{background:#e8e6de}.actions{display:flex;flex-wrap:wrap;gap:9px}
+.route-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:28px;margin-bottom:14px}.route-heading h2{font-size:1.45rem}.route-heading .caps{color:var(--muted);font-size:.66rem}.route-heading .left{display:flex;gap:10px;align-items:center}.route-number{border:1px solid var(--rule);padding:6px 8px;white-space:nowrap}
+.network{display:grid;grid-template-columns: minmax(320px,.94fr) minmax(0,1.06fr);gap:16px;align-items:start;margin-bottom:26px}.map-board,.station-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);min-width:0}.map-board{position:sticky;top:12px;padding:17px 16px 14px}.map-head{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:10px}.map-head strong{font-size:.95rem;letter-spacing:-.03em}.map-head .caps{color:var(--muted);font-size:.62rem}.map-stage{position:relative;width:100%;aspect-ratio:600/395;min-height:292px;margin:12px 0 5px;isolation:isolate;background-image:radial-gradient(#dcded6 1px,transparent 1px);background-size:15px 15px}.track-map{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.track-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.2px}.stop{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-18px);min-width:66px;min-height:72px;padding:0 3px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.17;gap:4px;text-decoration:none;--line:var(--blue);--wash:var(--blue-soft);z-index:1}.stop.team{--line:var(--orange);--wash:var(--orange-soft)}.stop.learning{--line:var(--green);--wash:var(--green-soft)}.stop .station-dot{display:grid;place-items:center;width:36px;height:36px;border:4px solid var(--line);background:var(--white);color:var(--ink);border-radius:50%;font:700 .61rem var(--mono);letter-spacing:-.065em;transition:transform .16s,box-shadow .16s,background .16s}.stop .stop-label{background:var(--white);max-width:116px;padding:3px 5px;box-shadow:0 0 0 2px var(--white);font-size:.82rem;font-weight:750;letter-spacing:-.025em;white-space:nowrap}.stop .stop-label small{display:block;color:var(--muted);font:400 .67rem var(--sans);margin-top:3px;letter-spacing:0}.stop:hover .station-dot,.stop[aria-current=location] .station-dot{transform:scale(1.08);background:var(--line);color:white;box-shadow:0 0 0 3px var(--wash),0 0 0 5px var(--line)}.stop[aria-current=location] .stop-label{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.stop.transfer .station-dot{border-color:var(--blue) var(--orange) var(--orange) var(--blue)}.stop.transfer[aria-current=location] .station-dot{border-color:var(--blue)}.map-legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:11px;margin-top:3px;border-top:1px solid var(--rule);font-size:.69rem;font-weight:700;color:var(--muted)}.line-key{display:flex;align-items:center;gap:6px}.swatch{display:inline-block;width:18px;height:5px;background:var(--blue);border-radius:50px}.swatch.orange{background:var(--orange)}.swatch.green{background:var(--green)}.tiny-note{font-size:.7rem;color:var(--muted);margin:9px 0 0}.route-directory{margin:13px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;list-style:none}.route-directory a{font-size:.72rem;text-decoration:none;display:inline-block;border:1px solid var(--rule);padding:6px 9px;min-height:34px}.route-directory a[aria-current=location]{border-color:var(--ink);font-weight:750;color:var(--white);background:var(--ink)}
+.station-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 17px;background:var(--ink);color:var(--white);border-bottom:4px solid var(--blue)}.station-top .arriving{font:700 .7rem var(--mono);letter-spacing:.12em;display:flex;align-items:center;gap:10px}.station-top .arriving::before{content:"";height:9px;width:9px;display:inline-block;border:2px solid #fff;border-radius:50%;background:var(--yellow)}.station-top .station-position{font:400 .65rem var(--mono);letter-spacing:.08em;color:#c5cdd2}.panel{padding:clamp(20px,3.4vw,39px);border-bottom:1px solid var(--rule)}.panel:last-of-type{border-bottom:0}.panel[hidden]{display:none}.panel .route-chip{display:inline-flex;align-items:center;gap:8px;font:700 .69rem var(--mono);letter-spacing:.065em;color:var(--blue);margin-bottom:14px}.route-chip .symbol{display:grid;place-items:center;border:2px solid currentColor;width:30px;height:30px;border-radius:50%;font:700 .67rem var(--mono);letter-spacing:-.05em}.route-chip.team{color:var(--orange)}.route-chip.learning{color:var(--green)}.panel h2{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:800;letter-spacing:-.065em;margin-bottom:10px}.jp-label{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:16px}.lead{font-size:1rem;max-width:58ch;line-height:1.62;color:var(--muted);margin-bottom:20px}.panel h3{font-size:1.17rem;letter-spacing:-.025em;margin:20px 0 8px}.panel h4{font-size:.91rem;letter-spacing:-.015em;margin-bottom:7px}.panel p{font-size:1rem;line-height:1.6}.panel .lead{font-size:1.05rem}.specs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-block:1px solid var(--rule);margin:20px 0}.specs div{padding:12px 6px 12px 0}.specs div+div{padding-left:14px;border-left:1px solid var(--rule)}.specs strong{font-size:1.45rem;line-height:1.07;display:block;letter-spacing:-.045em;margin-bottom:4px}.specs span{font-size:.71rem;color:var(--muted)}.feature-link{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blue-soft);padding:15px 16px;text-decoration:none;border-left:4px solid var(--blue);margin:19px 0 5px}.feature-link strong{font-size:1.04rem;display:block;line-height:1.2}.feature-link small{font-size:.77rem;color:var(--muted);display:block;margin-top:5px}.feature-link .icon-arrow{font-size:1.7rem;font-weight:700;color:var(--blue)}.feature-link:hover{background:#d7e8ee}.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 17px;padding:0;list-style:none}.tag-list li{font:600 .69rem var(--mono);border:1px solid var(--rule);padding:5px 8px;background:var(--paper)}
+.departure{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;padding:13px 17px;align-items:center}.departure a{font-size:.78rem;font-weight:750;text-decoration:none;padding:8px 10px;min-height:40px;border:1px solid var(--rule)}.departure a:hover{border-color:var(--ink)}.departure .caps{font-size:.61rem;color:var(--muted);text-align:center}.station-card .departure[hidden]{display:none}.section-block{padding:14px 0;border-bottom:1px solid var(--rule)}.section-block p:last-child{margin:0}.note{padding:12px 14px;background:var(--paper);border-left:3px solid var(--rule);font-size:.8rem!important;color:var(--muted);line-height:1.5!important;margin-top:16px}.note strong{color:var(--ink)}.story-track{border-left:4px solid var(--blue);padding-left:17px;margin:22px 0 14px 5px}.story-track div{position:relative;margin-bottom:20px}.story-track div::before{content:"";position:absolute;border:3px solid var(--blue);background:var(--white);width:13px;height:13px;border-radius:50%;top:3px;left:-27px}.story-track strong{display:block;font-size:.99rem;margin-bottom:5px}.story-track span{font:700 .68rem var(--mono);color:var(--blue);display:block;margin-bottom:5px}.story-track p{color:var(--muted);margin:0;font-size:.88rem}.figure{border:1px solid var(--rule);background:#f7f8f5;padding:15px;margin:20px 0 18px}.figure-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.figure-top .caps{font-size:.62rem;color:var(--blue)}.figure-top small{font-size:.67rem;color:var(--muted)}.toggle{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.toggle button{border:1px solid var(--rule);padding:8px 10px;font-size:.75rem;font-weight:700;background:var(--white);min-height:40px}.toggle button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.metric-hero{display:flex;align-items:flex-end;gap:16px;margin-bottom:12px}.metric-hero b{font-size:2.05rem;line-height:.95;letter-spacing:-.05em}.metric-hero span{font-size:.72rem;color:var(--muted)}.track-meter{height:14px;border-radius:20px;background:#e1ddd3;overflow:hidden;display:block}.track-value{display:block;background:var(--green);height:100%;width:100%;border-radius:20px;transition:width .35s ease,background .3s ease}.figure .fig-note{font-size:.76rem;margin:11px 0 0;color:var(--muted)}.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;margin:15px 0}.architecture .node{border:1px solid var(--rule);background:var(--white);padding:10px 7px;text-align:center;font:700 .68rem/1.35 var(--mono);min-height:50px;display:grid;place-items:center}.architecture .arrow{font-size:1.1rem;color:var(--muted);text-align:center}.probe-state{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.probe{padding:12px;background:var(--white);border:1px solid var(--rule)}.probe .caps{font-size:.6rem;color:var(--muted)}.probe strong{display:block;margin-top:4px;color:var(--green);font-size:1.02rem}.probe strong.err{color:var(--orange)}.probe strong.warn{color:#855719}.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.skill-block{border:1px solid var(--rule);padding:14px 12px;border-top:4px solid var(--green)}.skill-block .caps{font-size:.6rem;color:var(--green);margin-bottom:7px}.skill-block p{margin:0;font-size:.85rem;color:var(--muted)}.skill-block h3{font-size:1rem;margin:0 0 7px}.contact-card{padding:18px 16px;background:var(--ink);color:var(--white);margin:22px 0}.contact-card .caps{color:#bbccd5}.contact-card strong{font-size:1.5rem;display:block;margin:7px 0}.contact-card a{display:inline-flex;margin-top:7px;text-decoration:none;background:var(--yellow);color:var(--ink);padding:9px 14px;font-weight:bold;font-size:.86rem}.contact-card a:hover{background:#ffdc72}
+.project-index{margin-block:17px 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.index-card{background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--blue);padding:14px 13px;display:flex;flex-direction:column;gap:5px;min-height:128px;text-decoration:none}.index-card.team{border-top-color:var(--orange)}.index-card:hover{border-color:var(--ink);background:#f0f3ef}.index-card .caps{font-size:.61rem;color:var(--muted)}.index-card strong{font-size:1.02rem;line-height:1.2;letter-spacing:-.03em}.index-card span:last-child{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:auto}.foot{border-top:1px solid var(--rule);padding:18px 0 35px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:.73rem;color:var(--muted)}.foot a{text-underline-offset:3px}.foot .caps{font-size:.62rem}.foot-right{display:flex;gap:15px;align-items:center}.print-link{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:.73rem;min-height:36px;padding:5px}
+@media(max-width:1000px){.network{grid-template-columns:minmax(300px,.88fr) minmax(0,1.12fr)}.stop .stop-label{font-size:.75rem}.stop .stop-label small{font-size:.61rem}.station-top{padding:11px 14px}.map-stage{min-height:260px}.map-board{padding:13px 11px}.route-directory{display:none}}
+@media(max-width:760px){.shell{padding-inline:18px}.header-inner{min-height:61px;gap:10px}.local-label{display:none}.top-links{gap:12px;font-size:.76rem}.top-links .optional{display:none}.github-top{padding:8px 10px}.brand{gap:8px}.brand-icon{width:31px;height:31px}.brand strong{font-size:.8rem}.brand span:last-child{font-size:.57rem}.hero{display:block;gap:0;padding-block:32px 25px}.hero h1{font-size:clamp(3.4rem,12.8vw,5.6rem)}.hero .overline{margin-bottom:14px}.hero-right{margin-top:24px}.hero-right h2{font-size:1.12rem}.hero-right p{max-width:58ch}.hero-right .meta-sign{justify-content:space-between;margin-bottom:12px}.route-heading{margin-top:21px}.route-heading .caps{font-size:.6rem}.route-heading h2{font-size:1.24rem}.network{display:block}.map-board{position:static;margin-bottom:12px;padding:13px}.map-stage{max-width:560px;margin-inline:auto;min-height:260px}.stop .stop-label{font-size:.75rem}.stop .stop-label small{font-size:.61rem}.route-directory{display:flex}.panel{padding:24px 20px}.panel h2{font-size:2.26rem}.project-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:23px}.index-card{min-height:110px}.foot{align-items:flex-start;gap:18px;flex-direction:column}.foot-right{flex-wrap:wrap}}
+@media(max-width:420px){.shell{padding-inline:14px}.brand strong{font-size:.76rem}.brand span:last-child{font-size:.52rem}.top-links{gap:8px}.top-links a{font-size:.72rem}.map-stage{min-height:244px}.track-label{display:none}.stop{min-width:50px;transform:translate(-50%,-14px)}.stop .station-dot{width:29px;height:29px;border-width:3px;font-size:.54rem}.stop .stop-label{font-size:.61rem;white-space:normal;max-width:73px;line-height:1.13;padding:3px 2px}.stop .stop-label small{display:none}.map-legend{gap:7px 10px;font-size:.63rem}.panel{padding:22px 16px}.skills-grid{grid-template-columns:1fr}.architecture .node{font-size:.6rem;padding:7px 4px}.architecture{gap:4px}.primary,.secondary{padding:10px 12px}.meta-sign{font-size:.7rem}.meta-sign .caps{font-size:.58rem}.station-top .station-position{font-size:.58rem}.departure a{font-size:.7rem;padding:7px 8px}}
+@media(max-width:360px){.top-links a[data-stop]{display:none}.brand span:last-child{display:none}.brand strong{font-size:.78rem}.github-top{white-space:nowrap}.hero .overline{font-size:.63rem;gap:7px}.overline .mark{width:17px}.hero .overline .muted{display:none}.hero .meta-sign{gap:6px}.route-heading>.caps{display:none}.map-board{padding-inline:10px}.station-top .arriving{font-size:.6rem;letter-spacing:.06em}.station-position{white-space:nowrap}.stop .stop-label{font-size:.60rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{header{background:#fff;color:#000;border-color:#000}.github-top{display:none}.hero{display:block;padding-block:12px}.hero h1{font-size:43pt}.hero-right{margin-top:12px}.map-board,.route-heading,.departure,.station-top,.actions,.project-index,.print-link,.top-links{display:none!important}.network{display:block}.station-card{border:0}.panel,.panel[hidden]{display:block!important;break-inside:avoid;padding:15pt 0;border:0}.panel h2{font-size:25pt}.shell{padding:0}.foot{padding:12px 0}.hero-right .meta-sign{border:0}.contact-card{color:#000;background:#fff;padding:0}.contact-card a{color:#000;background:#fff;padding:0}.figure{break-inside:avoid}.tag-list li{padding:2px 4px}.panel .lead{font-size:11pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to portfolio</a>
+<header><div class="shell header-inner">
+  <a class="brand" href="#about" data-stop="about" aria-label="Aymon Tousif, home station"><span class="brand-icon" aria-hidden="true">AT</span><div><strong>AYMON TOUSIF</strong><span>PERSONAL NETWORK / 個人ポートフォリオ</span></div></a>
+  <span class="local-label">TOKYO, JAPAN · PORTFOLIO</span>
+  <nav class="top-links" aria-label="Quick links">
+    <a href="#shiftflow" data-stop="shiftflow" data-scroll>Work</a>
+    <a href="#learning" data-stop="learning" data-scroll class="optional">Skills</a>
+    <a class="github-top" href="https://github.com/Aymon2210" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" class="icon-arrow">↗</span></a>
+  </nav>
+</div></header>
+<main id="main" class="shell">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-title">
+    <div class="overline caps"><span class="mark" aria-hidden="true"></span> Tokyo / Bangladesh <span class="muted">·</span> 東京国際大学</div>
+    <h1 id="hero-title">Aymon <em>Tousif.</em><span class="subline">A line between people<br>and systems.</span></h1>
+  </div>
+  <div class="hero-right">
+    <h2>Systems, data &amp; digital business.</h2>
+    <p>I’m a Digital Business &amp; Innovation student at Tokyo International University. My interest in technology starts with real operational problems: what slows a team down, where a process breaks, and how dependable systems can help.</p>
+    <div class="meta-sign"><span><span class="caps">Based in</span><br><b>Tokyo, Japan</b></span><span><span class="caps">Expected graduation</span><br><b>August 2027</b></span></div>
+    <div class="actions"><a class="primary" href="#shiftflow" data-stop="shiftflow" data-scroll>Explore flagship project <span class="icon-arrow" aria-hidden="true">→</span></a><a class="secondary" href="#story" data-stop="story" data-scroll>My story <span class="icon-arrow" aria-hidden="true">↘</span></a></div>
+  </div>
+</section>
+<div class="route-heading"><div class="left"><span class="route-number caps">01–08</span><h2>Find your route.</h2></div><span class="caps">路線図 / route guide</span></div>
+<div class="network">
+  <section class="map-board" aria-labelledby="map-title">
+    <div class="map-head"><strong id="map-title">The personal network</strong><span class="caps">Select any stop</span></div>
+    <div class="map-stage">
+      <svg class="track-map" viewBox="0 0 600 395" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M80 80H440L530 170" stroke="#156084" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <path d="M440 80V220L380 300H234" stroke="#af442d" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <path d="M80 80V315" stroke="#33705b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <text class="track-label" fill="#156084" x="142" y="61">S / SYSTEMS</text>
+        <text class="track-label" fill="#af442d" x="306" y="280">P / PRODUCT</text>
+        <text class="track-label" fill="#33705b" x="110" y="205">K / KNOWLEDGE</text>
+        <path d="M125 12H575V24" stroke="#d7d9d1" stroke-width="1" fill="none"/>
+        <path d="M570 361V383H15" stroke="#d7d9d1" stroke-width="1" fill="none"/>
+        <text class="track-label" x="570" y="380" text-anchor="end" fill="#78868b">概念図 / NOT A GEOGRAPHIC MAP</text>
+      </svg>
+      <a class="stop" href="#about" data-stop="about" style="--x:13.333%;--y:20.253%" aria-current="location" aria-label="S01 Introduction"><span class="station-dot">S01</span><span class="stop-label">Origin<small lang="ja">自己紹介</small></span></a>
+      <a class="stop" href="#story" data-stop="story" style="--x:41.667%;--y:20.253%" aria-label="S02 Story and experience"><span class="station-dot">S02</span><span class="stop-label">On the floor<small lang="ja">現場経験</small></span></a>
+      <a class="stop transfer" href="#shiftflow" data-stop="shiftflow" style="--x:73.333%;--y:20.253%" aria-label="S03 ShiftFlow, flagship project"><span class="station-dot">S03</span><span class="stop-label">ShiftFlow<small lang="ja">業務最適化</small></span></a>
+      <a class="stop" href="#infrawatch" data-stop="infrawatch" style="--x:88.333%;--y:43.038%" aria-label="S04 InfraWatch"><span class="station-dot">S04</span><span class="stop-label">InfraWatch<small lang="ja">IT運用</small></span></a>
+      <a class="stop team" href="#haule" data-stop="haule" style="--x:73.333%;--y:55.696%" aria-label="P01 Haul-E"><span class="station-dot">P01</span><span class="stop-label">Haul-E<small lang="ja">在庫管理</small></span></a>
+      <a class="stop team" href="#interview" data-stop="interview" style="--x:39%;--y:75.949%" aria-label="P02 Interview Universe"><span class="station-dot">P02</span><span class="stop-label">Interview Lab<small lang="ja">面接支援</small></span></a>
+      <a class="stop learning" href="#learning" data-stop="learning" style="--x:13.333%;--y:49.367%" aria-label="K01 Knowledge and learning"><span class="station-dot">K01</span><span class="stop-label">Learning<small lang="ja">学び</small></span></a>
+      <a class="stop learning" href="#contact" data-stop="contact" style="--x:13.333%;--y:79.747%" aria-label="K02 GitHub and contact"><span class="station-dot">K02</span><span class="stop-label">Connect<small lang="ja">連絡先</small></span></a>
+    </div>
+    <div class="map-legend"><span class="line-key"><i class="swatch"></i>S Systems</span><span class="line-key"><i class="swatch orange"></i>P Product</span><span class="line-key"><i class="swatch green"></i>K Knowledge</span></div>
+    <p class="tiny-note">Original navigation, inspired by Tokyo's numbered railway signs. Use the map or station directory.</p>
+    <ul class="route-directory" aria-label="Station directory"><li><a href="#about" data-stop="about" aria-current="location">Origin</a></li><li><a href="#story" data-stop="story">Story</a></li><li><a href="#shiftflow" data-stop="shiftflow">ShiftFlow</a></li><li><a href="#infrawatch" data-stop="infrawatch">InfraWatch</a></li><li><a href="#haule" data-stop="haule">Haul-E</a></li><li><a href="#interview" data-stop="interview">Interview Lab</a></li><li><a href="#learning" data-stop="learning">Learning</a></li><li><a href="#contact" data-stop="contact">Connect</a></li></ul>
+  </section>
+  <section class="station-card" id="platform" aria-label="Selected station">
+    <div class="station-top" id="station-top"><span class="arriving" id="arriving" aria-live="polite">NOW ARRIVING / S01</span><span class="station-position" id="position">01 / 08 STOPS</span></div>
+    <article class="panel" id="about" data-title="Origin" data-code="S01" data-line="blue">
+      <div class="route-chip"><span class="symbol">S01</span> SYSTEMS LINE / ORIGIN</div>
+      <h2 tabindex="-1">Where I start.</h2><span class="jp-label" lang="ja">出発点</span>
+      <p class="lead">Originally from Bangladesh, I moved to Japan for university on a full tuition scholarship. Today, I study how digital tools can make businesses work better, with a particular interest in systems reliability, automation and analytics.</p>
+      <div class="specs"><div><strong>100%</strong><span>Tuition scholarship at TIU</span></div><div><strong>2027</strong><span>Expected graduation · August</span></div></div>
+      <p>At McDonald's, I progressed from crew member to crew trainer and began coordinating busy operations. I have seen what happens when a single shortage or communication gap slows an entire team. That experience is a big part of why I care about usable, dependable technology.</p>
+      <a class="feature-link" href="#shiftflow" data-stop="shiftflow" data-scroll><span><strong>First stop: ShiftFlow</strong><small>From real shift-management challenges to an interactive scheduling prototype.</small></span><span class="icon-arrow" aria-hidden="true">→</span></a>
+      <div class="actions"><a class="secondary" href="#story" data-stop="story" data-scroll>More about my experience →</a></div>
+    </article>
+    <article class="panel" id="story" data-title="On the floor" data-code="S02" data-line="blue">
+      <div class="route-chip"><span class="symbol">S02</span> SYSTEMS LINE / EXPERIENCE</div>
+      <h2 tabindex="-1">What operations taught me.</h2><span class="jp-label" lang="ja">現場から学んだこと</span>
+      <p class="lead">To me, an operational issue is not just a metric on a dashboard. It is a person waiting, a colleague trying to catch up, or a process that could be made simpler.</p>
+      <div class="story-track"><div><span>2023 · TOKYO</span><strong>Tokyo International University</strong><p>Digital Business &amp; Innovation, full tuition scholarship. Coursework spans programming, data analytics, marketing, computer networking and cybersecurity.</p></div><div><span>WORKPLACE EXPERIENCE</span><strong>McDonald's — crew trainer</strong><p>Training new colleagues and coordinating peak-time operations in a multicultural, Japanese-speaking workplace. Adjusting crew positions, monitoring shortages and communicating priorities when the floor gets busy.</p></div><div><span>PROJECT DIRECTION</span><strong>Build around actual constraints.</strong><p>ShiftFlow explores staffing, demand and qualifications; InfraWatch explores incident detection and recovery. Both turn reliability questions into testable prototypes.</p></div></div>
+      <div class="actions"><a class="primary" href="#shiftflow" data-stop="shiftflow" data-scroll>See ShiftFlow →</a><a class="secondary" href="#learning" data-stop="learning" data-scroll>See technical studies →</a></div>
+    </article>
+    <article class="panel" id="shiftflow" data-title="ShiftFlow" data-code="S03" data-line="blue">
+      <div class="route-chip"><span class="symbol">S03</span> FLAGSHIP PROJECT / OPERATIONS</div>
+      <h2 tabindex="-1">ShiftFlow.</h2><span class="jp-label" lang="ja">業務最適化・人員配置</span>
+      <p class="lead">A workforce scheduling and floor-positioning prototype for quick-service restaurants. It turns demand, crew qualifications, breaks and attendance into allocation proposals for managers to review.</p>
+      <div class="figure">
+        <div class="figure-top"><span class="caps">Scenario dispatch</span><small>Recorded live-demo examples</small></div>
+        <div class="toggle" role="group" aria-label="ShiftFlow sample scenarios"><button type="button" data-shift="normal" aria-pressed="true">Normal lunch</button><button type="button" data-shift="rush" aria-pressed="false">Rush + 3 absences</button></div>
+        <div class="metric-hero"><b id="shift-metric" aria-live="polite">9 / 9</b><span>positions covered</span></div>
+        <div class="track-meter" role="progressbar" aria-label="Positions covered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="shift-progress"><span class="track-value" id="shift-bar"></span></div>
+        <p class="fig-note" id="shift-note">Normal lunch: all required positions are covered by independently qualified crew, with one worker on standby.</p>
+      </div>
+      <div class="actions"><a class="primary" href="https://aymon2210.github.io/shiftflow/" target="_blank" rel="noopener noreferrer">Open working demo ↗</a><a class="secondary" href="https://github.com/Aymon2210/shiftflow" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+      <h3>The problem</h3><p>When demand changes quickly or someone is absent, managers need to weigh staff qualifications, breaks and floor coverage without rebuilding every assignment by hand.</p>
+      <h3>The implementation</h3><p>The local application combines Python and SciPy/HiGHS mixed-integer optimization. The public browser demo independently solves the bounded allocation model using exact dynamic programming, and exposes trade-offs between skill fit, continuity and reserve capacity.</p>
+      <ul class="tag-list" aria-label="Project technologies"><li>Python</li><li>SciPy / HiGHS</li><li>JavaScript</li><li>HTTP API</li><li>GitHub Actions</li></ul>
+      <div class="specs"><div><strong>39 tests</strong><span>Passing Python test suite (documented)</span></div><div><strong>72 comparisons</strong><span>Browser solver checked against Python model</span></div></div>
+      <p class="note"><strong>Scope:</strong> Independent prototype, fictional data, no employer connection or production integration. AI-assisted implementation and documentation; the original concept comes from practical floor operations. <a href="https://github.com/Aymon2210/shiftflow/tree/main/evidence" target="_blank" rel="noopener noreferrer">See benchmark evidence ↗</a>.</p>
+    </article>
+    <article class="panel" id="infrawatch" data-title="InfraWatch" data-code="S04" data-line="blue">
+      <div class="route-chip"><span class="symbol">S04</span> SYSTEMS LINE / RELIABILITY LAB</div>
+      <h2 tabindex="-1">InfraWatch.</h2><span class="jp-label" lang="ja">インフラ監視・障害対応</span>
+      <p class="lead">A small corporate IT reliability lab. The project explores service availability, incident timelines, threshold-based detection and recovery through HTTP and TCP monitoring.</p>
+      <div class="figure">
+        <div class="figure-top"><span class="caps">Diagnostic board</span><small>Illustrative probe states</small></div>
+        <div class="toggle" role="group" aria-label="InfraWatch sample incident status"><button type="button" data-infra="healthy" aria-pressed="true">Healthy</button><button type="button" data-infra="outage" aria-pressed="false">HTTP 503</button><button type="button" data-infra="recovered" aria-pressed="false">Recovered</button></div>
+        <div class="probe-state"><div class="probe"><span class="caps">Network path / TCP</span><strong id="tcp-state">Reachable</strong></div><div class="probe"><span class="caps">Application / HTTP</span><strong id="http-state">200 OK</strong></div></div>
+        <p class="fig-note" id="infra-note" aria-live="polite">A reachable port and a healthy HTTP response are different signals. Check both before drawing conclusions.</p>
+      </div>
+      <div class="actions"><a class="primary" href="https://aymon2210.github.io/infra-watch/" target="_blank" rel="noopener noreferrer">Run incident demo ↗</a><a class="secondary" href="https://github.com/Aymon2210/infra-watch" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+      <h3>How the lab is structured</h3><div class="architecture" aria-label="Python monitoring probes feed SQLite history, which feeds the dashboard"><div class="node">Python<br>HTTP / TCP probes</div><span class="arrow" aria-hidden="true">→</span><div class="node">SQLite<br>incident history</div><span class="arrow" aria-hidden="true">→</span><div class="node">JSON API<br>dashboard</div></div>
+      <p>The browser-only simulation is separate from a local monitoring stack. The repo records real local fault drills and includes automated tests, Docker Compose and an operations runbook.</p>
+      <ul class="tag-list" aria-label="Project technologies"><li>Python</li><li>SQLite</li><li>JavaScript</li><li>HTTP / TCP</li><li>Docker</li></ul>
+      <p class="note"><strong>Scope:</strong> Educational project with coding-assistant support; no real corporate systems monitored. The public demo is simulated. <a href="https://github.com/Aymon2210/infra-watch/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Verification details ↗</a>.</p>
+    </article>
+    <article class="panel" id="haule" data-title="Haul-E" data-code="P01" data-line="orange">
+      <div class="route-chip team"><span class="symbol">P01</span> PRODUCT LINE / UNIVERSITY TEAM</div>
+      <h2 tabindex="-1">Haul-E.</h2><span class="jp-label" lang="ja">食材管理・生活支援</span>
+      <p class="lead">A meal-planning and kitchen-inventory university project. The team explored how AI suggestions can work alongside deterministic stock calculations and human confirmation rather than replacing them.</p>
+      <div class="figure">
+        <div class="figure-top"><span class="caps">Inventory update flow</span><small>Design principle</small></div>
+        <div class="architecture" aria-label="AI suggestion leads to user review, then validated stock update"><div class="node">01<br>AI suggests</div><span class="arrow" aria-hidden="true">→</span><div class="node">02<br>User reviews</div><span class="arrow" aria-hidden="true">→</span><div class="node">03<br>Validate &amp; update</div></div>
+        <p class="fig-note">The key design choice is to separate a suggested change from the actual inventory state.</p>
+      </div>
+      <div class="actions"><a class="primary" href="https://haul-e-shara.convivialfoxglove2.chatgpt.site" target="_blank" rel="noopener noreferrer">Open browser demo ↗</a><a class="secondary" href="https://github.com/SaraFahmida/haul-e" target="_blank" rel="noopener noreferrer">Team repository ↗</a></div>
+      <h3>What the prototype explores</h3><p>Weekly meal plans, grocery shortfalls, inventory management, retrieval-augmented planning assistance and source-based nutritional estimates. AI outputs are reviewed and inventory changes require confirmation.</p>
+      <ul class="tag-list" aria-label="Project technologies"><li>React</li><li>TypeScript</li><li>Express</li><li>Gemini</li><li>RAG</li></ul>
+      <p class="note"><strong>Team credit:</strong> Collaborative university project; repository hosted by <a href="https://github.com/SaraFahmida" target="_blank" rel="noopener noreferrer">Shara Fahmida Islam</a>. AI features are disabled in the public demo. Nutrition values are estimates, and real-world waste reduction has not been measured.</p>
+    </article>
+    <article class="panel" id="interview" data-title="Interview Universe" data-code="P02" data-line="orange">
+      <div class="route-chip team"><span class="symbol">P02</span> PRODUCT LINE / UNIVERSITY TEAM</div>
+      <h2 tabindex="-1">Interview Universe.</h2><span class="jp-label" lang="ja">応募書類・面接練習</span>
+      <p class="lead">A university AI application exploring résumé-to-role comparison, draft suggestions and structured mock-interview practice. The public demonstration uses fictional samples and fixed practice prompts.</p>
+      <div class="figure">
+        <div class="figure-top"><span class="caps">Practice workflow</span><small>Five development stages</small></div>
+        <svg viewBox="0 0 420 102" role="img" aria-label="Five stages: Input, Analysis, CV, Practice, Review">
+          <path d="M28 30H392" stroke="#af442d" stroke-width="7" stroke-linecap="round"/>
+          <g stroke="#af442d" stroke-width="3" fill="#fffefa"><circle cx="28" cy="30" r="11"/><circle cx="119" cy="30" r="11"/><circle cx="210" cy="30" r="11"/><circle cx="301" cy="30" r="11"/><circle cx="392" cy="30" r="11"/></g>
+          <g fill="#152a36" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" font-weight="700"><text x="28" y="34">1</text><text x="119" y="34">2</text><text x="210" y="34">3</text><text x="301" y="34">4</text><text x="392" y="34">5</text><text x="28" y="61">Input</text><text x="119" y="61">Analysis</text><text x="210" y="61">CV</text><text x="301" y="61">Practice</text><text x="392" y="61">Review</text></g>
+          <rect x="185" y="74" width="50" height="24" fill="#152a36" rx="2"/><text x="210" y="90" text-anchor="middle" fill="#fffefa" font-family="Arial,sans-serif" font-size="10">Review</text>
+        </svg>
+        <p class="fig-note">The walkthrough connects evidence comparison to revision and practice, with output reviewed by the user.</p>
+      </div>
+      <div class="actions"><a class="primary" href="https://interview-universe-shara.convivialfoxglove2.chatgpt.site" target="_blank" rel="noopener noreferrer">Open walkthrough ↗</a><a class="secondary" href="https://github.com/SaraFahmida/interview-universe" target="_blank" rel="noopener noreferrer">Team repository ↗</a></div>
+      <h3>My learning from the work</h3><p>Matching stated requirements with candidate evidence, treating generated content as suggestions, and presenting feedback in a structured format rather than an unqualified score.</p>
+      <ul class="tag-list" aria-label="Project technologies"><li>Python</li><li>Streamlit</li><li>OpenRouter</li><li>PDF / DOCX parsing</li></ul>
+      <p class="note"><strong>Team credit:</strong> Collaborative university project; hosted in <a href="https://github.com/SaraFahmida" target="_blank" rel="noopener noreferrer">Shara Fahmida Islam</a>'s GitHub. Public walkthrough uses fictional content, not live AI. Practice feedback is not a validated hiring prediction.</p>
+    </article>
+    <article class="panel" id="learning" data-title="Learning" data-code="K01" data-line="green">
+      <div class="route-chip learning"><span class="symbol">K01</span> KNOWLEDGE LINE / LEARNING</div>
+      <h2 tabindex="-1">The next stations.</h2><span class="jp-label" lang="ja">知識と学び</span>
+      <p class="lead">A broad foundation in digital business, with a growing focus on the systems that keep services and teams running.</p>
+      <div class="skills-grid">
+        <div class="skill-block"><div class="caps">University study</div><h3>Programming &amp; analysis</h3><p>Python, R, numerical computing, data manipulation, statistical analysis and visualization. Coursework with pandas, NumPy, Matplotlib, Seaborn and scikit-learn.</p></div>
+        <div class="skill-block"><div class="caps">University study</div><h3>Networks &amp; security</h3><p>Computer networking and cybersecurity fundamentals; reliability concepts explored further through the InfraWatch lab.</p></div>
+        <div class="skill-block"><div class="caps">Project technologies</div><h3>Systems &amp; automation</h3><p>HTTP/TCP probes, SQLite, optimization, browser interfaces, Git-based workflows and automated tests in portfolio projects.</p></div>
+        <div class="skill-block"><div class="caps">Project technologies</div><h3>AI &amp; digital products</h3><p>Streamlit workflows, structured outputs, retrieval-augmented suggestions and human review in collaborative prototypes.</p></div>
+        <div class="skill-block"><div class="caps">University study</div><h3>Business &amp; decisions</h3><p>Digital business, demand forecasting, marketing modelling and data-supported decision-making.</p></div>
+        <div class="skill-block"><div class="caps">Development focus</div><h3>Infrastructure practice</h3><p>Deepening Linux and shell scripting, cloud fundamentals, containers, CI/CD, endpoint management and practical troubleshooting.</p></div>
+      </div>
+      <h3>Academic work</h3><p>For a university stock-forecasting assignment, I developed the analytical workflow for a team comparing company-only data and a competitor-informed approach. The latter performed better in that assignment, not necessarily outside it.</p>
+      <p class="note"><strong>Practice and evidence:</strong> The project stack describes software components, not a claim that I am a professional expert in every technology. I aim to understand how the implementations work and to build practical skills through experiments and testing.</p>
+    </article>
+    <article class="panel" id="contact" data-title="Connect" data-code="K02" data-line="green">
+      <div class="route-chip learning"><span class="symbol">K02</span> KNOWLEDGE LINE / CONNECTIONS</div>
+      <h2 tabindex="-1">Let's connect.</h2><span class="jp-label" lang="ja">つながり</span>
+      <p class="lead">I'm interested in graduate opportunities in technology, systems operations, analytics and digital business, especially where solving practical problems matters.</p>
+      <div class="contact-card"><div class="caps">GitHub / public profile</div><strong>@Aymon2210</strong><p>Project source, demos and development documentation.</p><a href="https://github.com/Aymon2210" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a></div>
+      <h3>About in Japanese / 日本語</h3><p lang="ja">東京国際大学デジタルビジネス・イノベーション専攻（2027年8月卒業予定）。システム運用、データ分析、業務自動化に関心があります。大学での学びや飲食店での現場経験を生かし、技術で実際の課題を解決する力を身につけたいと考えています。</p>
+      <p class="note">Languages: English and Bangla, with Japanese used in day-to-day work and study.</p>
+      <div class="actions"><a class="secondary" href="#about" data-stop="about" data-scroll>Return to origin →</a></div>
+    </article>
+    <div class="departure" id="departure" hidden><a id="prev" href="#contact" data-stop="contact">← Previous</a><span class="caps">Continue your route</span><a id="next" href="#story" data-stop="story">Next →</a></div>
+  </section>
+</div>
+<section aria-labelledby="project-index-title">
+  <div class="route-heading"><div class="left"><span class="route-number caps">04</span><h2 id="project-index-title">Project directory</h2></div><span class="caps">Quick transfer / 乗換</span></div>
+  <div class="project-index"><a class="index-card" href="#shiftflow" data-stop="shiftflow" data-scroll><span class="caps">S03 / Flagship</span><strong>ShiftFlow ↗</strong><span>Workforce scheduling and positioning</span></a><a class="index-card" href="#infrawatch" data-stop="infrawatch" data-scroll><span class="caps">S04 / Reliability lab</span><strong>InfraWatch ↗</strong><span>Service monitoring and incident response</span></a><a class="index-card team" href="#haule" data-stop="haule" data-scroll><span class="caps">P01 / Team project</span><strong>Haul-E ↗</strong><span>Meal planning and inventory</span></a><a class="index-card team" href="#interview" data-stop="interview" data-scroll><span class="caps">P02 / Team project</span><strong>Interview Universe ↗</strong><span>CV review and interview practice</span></a></div>
+</section>
+<footer class="foot"><div><span class="caps">Aymon Tousif · Personal portfolio</span><br>Independent design, inspired by <a href="https://www.tokyometro.jp/en/subwaymap/index.html" target="_blank" rel="noopener noreferrer">Tokyo's railway wayfinding</a>. No railway affiliation.</div><div class="foot-right"><a href="https://github.com/Aymon2210" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="print-link" id="print" type="button" hidden>Print portfolio</button></div></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const panels = [...document.querySelectorAll('.panel[id]')];
+  const names = panels.map(panel => panel.id);
+  const stationTop = document.getElementById('station-top');
+  const arrival = document.getElementById('arriving');
+  const position = document.getElementById('position');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width:760px)');
+  const byId = id => document.getElementById(id);
+  const valid = id => names.includes(id);
+  const color = {blue:'#156084',orange:'#af442d',green:'#33705b'};
+  function currentHash(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
+  function activate(id, options={}) {
+    if(!valid(id)) id='about';
+    const target=byId(id), index=names.indexOf(id);
+    for(const panel of panels) panel.hidden=panel!==target;
+    for(const station of document.querySelectorAll('.stop[data-stop],.route-directory [data-stop]')){
+      if(station.dataset.stop===id)station.setAttribute('aria-current','location');else station.removeAttribute('aria-current');
+    }
+    stationTop.style.borderColor=color[target.dataset.line];
+    arrival.textContent='NOW ARRIVING / '+target.dataset.code+' · '+target.dataset.title.toUpperCase();
+    position.textContent=String(index+1).padStart(2,'0')+' / '+String(names.length).padStart(2,'0')+' STOPS';
+    const previousID=names[(index-1+names.length)%names.length], nextID=names[(index+1)%names.length];
+    [[prev,previousID,'← '],[next,nextID,'']].forEach(([link,value,prefix])=>{
+      link.dataset.stop=value;link.href='#'+value;
+      link.textContent=prefix+byId(value).dataset.title+(link===next?' →':'');
+    });
+    if(options.history&&currentHash()!==id)history.pushState({route:id},'','#'+id);
+    if(options.focus)target.querySelector('h2').focus({preventScroll:true});
+    if(options.scroll)document.getElementById('platform').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[data-stop]');
+    if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0||!valid(link.dataset.stop))return;
+    event.preventDefault();
+    activate(link.dataset.stop,{history:true,focus:true,scroll:link.hasAttribute('data-scroll')||mobile.matches||link.closest('.departure')});
+  });
+  window.addEventListener('popstate',()=>activate(currentHash()));
+  window.addEventListener('hashchange',()=>activate(currentHash()));
+  document.querySelectorAll('.stop').forEach((s,i,a)=>s.addEventListener('keydown',event=>{
+    const direction=event.key==='ArrowRight'||event.key==='ArrowDown'?1:event.key==='ArrowLeft'||event.key==='ArrowUp'?-1:0;
+    if(direction){event.preventDefault();a[(i+direction+a.length)%a.length].focus();}
+  }));
+  byId('departure').hidden=false;byId('print').hidden=false;byId('print').addEventListener('click',()=>window.print());
+  const initial=currentHash();
+  activate(initial,{scroll:valid(initial)&&initial!=='about'});
+  const scenarios={normal:{metric:'9 / 9',percent:100,text:'Normal lunch: all required positions are covered by independently qualified crew, with one worker on standby.',color:'#33705b'},rush:{metric:'7 / 16',percent:43.75,text:'Rush with three absences: seven of sixteen positions are covered. Nine open positions are flagged rather than filled with unqualified crew.',color:'#af442d'}};
+  document.querySelectorAll('[data-shift]').forEach(button=>button.addEventListener('click',()=>{
+    const scenario=scenarios[button.dataset.shift];
+    document.querySelectorAll('[data-shift]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    byId('shift-metric').textContent=scenario.metric;
+    byId('shift-bar').style.width=scenario.percent+'%';
+    byId('shift-bar').style.backgroundColor=scenario.color;
+    byId('shift-progress').setAttribute('aria-valuenow',String(scenario.percent));
+    byId('shift-note').textContent=scenario.text;
+  }));
+  const probes={healthy:{tcp:'Reachable',http:'200 OK',type:'',text:'A reachable port and a healthy HTTP response are different signals. Check both before drawing conclusions.'},outage:{tcp:'Reachable',http:'503 Unavailable',type:'err',text:'The network path is reachable, but the application returns an HTTP failure. Investigate application health rather than assuming network failure.'},recovered:{tcp:'Reachable',http:'200 OK',type:'',text:'The HTTP application has recovered in this example. In the actual lab, repeated samples confirm recovery and close the incident.'}};
+  document.querySelectorAll('[data-infra]').forEach(button=>button.addEventListener('click',()=>{
+    const probe=probes[button.dataset.infra];
+    document.querySelectorAll('[data-infra]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    byId('tcp-state').textContent=probe.tcp;byId('http-state').textContent=probe.http;
+    byId('http-state').className=probe.type;byId('infra-note').textContent=probe.text;
+  }));
+})();
+</script>
+</body>
+</html>
