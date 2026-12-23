@@ -1,7 +1,15 @@
-# Aymon Tousif — Personal portfolio
+# The Personal Network
 
-This repository contains the source for my Tokyo railway-inspired personal portfolio, featuring my background, selected projects, technical interests, and university work.
+**Aymon Tousif — A line between people and systems**
 
-The portfolio is designed as a static site for GitHub Pages, without an account, server, or paid API. Project links lead to the original repositories and interactive demonstrations.
+A Tokyo railway-inspired personal portfolio. The interactive route map connects identity, university, work, projects and technical interests through eight fictional stations. Designed for keyboard and mobile navigation, with direct access to original code and live project demos.
+
+## Run locally
+
+Open `index.html` directly in any modern browser. The portfolio is self-contained: no build, backend, registration or paid API required.
+
+## Deployment
+
+For GitHub Pages choose **Settings → Pages → Deploy from a branch → main → /(root)**. The site uses relative paths and no application secrets.
 
 [GitHub profile](https://github.com/Aymon2210)
