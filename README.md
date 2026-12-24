@@ -1,6 +1,6 @@
-# Tokyo After Hours — Aymon Tousif
+# Aymon Tousif — Portfolio
 
-A portfolio built as an illustrated night walk through Tokyo. Each district connects a real project or experience to a meaningful location. Visit a destination for an automatic evidence replay, or use **Project index** to access project demos and source directly.
+A portfolio built as an 1990s cel-anime-inspired illustrated night walk through Tokyo. Each district connects a real project or experience to a meaningful location. Visit a destination for an automatic evidence replay, or use **View all work** to access project demos and source directly.
 
 [**Open the live portfolio**](https://aymon2210.github.io/first-websit/) · [Recruiter directory](https://aymon2210.github.io/first-websit/#projects)
 
