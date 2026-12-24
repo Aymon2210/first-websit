@@ -1,19 +1,23 @@
 # Aymon Tousif — Portfolio
 
-A portfolio built as an 1990s cel-anime-inspired illustrated night walk through Tokyo. Each district connects a real project or experience to a meaningful location. Visit a destination for an automatic evidence replay, or use **View all work** to access project demos and source directly.
+[Live portfolio](https://aymon2210.github.io/first-websit/) · [Project and skills directory](https://aymon2210.github.io/first-websit/#projects)
 
-[**Open the live portfolio**](https://aymon2210.github.io/first-websit/) · [Recruiter directory](https://aymon2210.github.io/first-websit/#projects)
+A personal technology portfolio set in an illustrated Tokyo nightscape, with three districts for operations and infrastructure, collaborative university applications, and academic research. The site includes four interactive evidence replays, detailed technical case studies, two research write-ups, and skills, education and experience profiles.
 
-## Portfolio
-- **ShiftFlow**: workforce operations and staffing optimization prototype, with documented normal-lunch and rush/absences fixture replays. [Live demo](https://aymon2210.github.io/shiftflow/) · [Source and tests](https://github.com/Aymon2210/shiftflow)
-- **InfraWatch**: infrastructure monitoring prototype showing distinct TCP reachability and HTTP service health. [Live demo](https://aymon2210.github.io/infra-watch/) · [Source and tests](https://github.com/Aymon2210/infra-watch)
-- **Haul-E**: three-person TIU team prototype with confirmation and validation of inventory changes. [Team source](https://github.com/SaraFahmida/haul-e)
-- **Interview Universe**: collaborative university interview-practice prototype. [Team source](https://github.com/SaraFahmida/interview-universe)
-- **Personal and academic story**: Digital Business & Innovation at Tokyo International University, expected graduation August 2027, operations experience and academic work.
+## Projects
 
-The in-world films replay documented or clearly labelled illustrative scenarios; they do not execute the original optimizer, run a live endpoint probe, generate live AI feedback, or represent production deployment. No commercial impact or unsupported performance claims are asserted.
+- [ShiftFlow](https://github.com/Aymon2210/shiftflow): workforce scheduling and constraint optimization. [Live demo](https://aymon2210.github.io/shiftflow/) · [Case study](https://aymon2210.github.io/first-websit/#shiftflow-details).
+- [InfraWatch](https://github.com/Aymon2210/infra-watch): infrastructure monitoring and incident response. [Live dashboard](https://aymon2210.github.io/infra-watch/) · [Case study](https://aymon2210.github.io/first-websit/#infrawatch-details).
+- [Haul-E](https://github.com/SaraFahmida/haul-e): collaborative inventory validation and meal planning prototype. [Case study](https://aymon2210.github.io/first-websit/#haule-details).
+- [Interview Universe](https://github.com/SaraFahmida/interview-universe): collaborative CV-analysis and interview preparation application. [Case study](https://aymon2210.github.io/first-websit/#interview-details).
+- [Grameenphone forecasting](https://aymon2210.github.io/first-websit/#telecom-forecasting): academic comparison of single-company and competitor-informed forecasting approaches.
+- [Tokyo property prices](https://aymon2210.github.io/first-websit/#tokyo-property): joint academic research using historical sale prices and a baseline.
 
-## Run locally / deploy
-The published static files live in the repository root. Open `index.html` in a modern browser or use a local static HTTP server (e.g. `python -m http.server 8000`). GitHub Pages serves the main branch at `/first-websit/`. The site is static HTML/CSS/JavaScript with relative WebP assets, no backend, no external JavaScript dependency, and no audio. It supports reduced-motion CSS and keyboard-accessible buttons. Deep links: `#shiftflow`, `#infrawatch`, `#haule`, `#interview`, `#about`, `#story`, `#learning`, `#contact`, `#projects`, `#district`.
+[Technical skills](https://aymon2210.github.io/first-websit/#skills) · [Education and experience](https://aymon2210.github.io/first-websit/#about) · [GitHub profile](https://github.com/Aymon2210)
 
-Public profile: [github.com/Aymon2210](https://github.com/Aymon2210).
+The project pages distinguish individual and team contributions, verified evidence, limitations, and ongoing learning. Interactive scenes replay documented or illustrative scenarios; original demonstrations and code are linked separately. No live endpoint probing, optimization or external AI requests are executed by the portfolio.
+
+## Development
+
+The site is static HTML/CSS/JavaScript with relative WebP assets and no external JavaScript dependency or audio. GitHub Pages serves the repository root. Open `index.html` in a browser or use a local static HTTP server. Keyboard-accessible controls, reduced-motion CSS, and portrait-specific street artwork support different viewing preferences.
+
