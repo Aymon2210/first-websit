@@ -1,15 +1,15 @@
-# The Personal Network
+# Aymon Tousif — Selected Work & Experience
 
-**Aymon Tousif — A line between people and systems**
+[**Open the live portfolio**](https://aymon2210.github.io/first-websit/)
 
-A Tokyo railway-inspired personal portfolio. The interactive route map connects identity, university, work, projects and technical interests through eight fictional stations. Designed for keyboard and mobile navigation, with direct access to original code and live project demos.
+A project-first portfolio for a Tokyo-based Digital Business & Innovation student. It presents ShiftFlow and InfraWatch through interactive, illustrative scenarios, links to their full demonstrations and source, and highlights collaborative university projects and workplace experience.
 
 ## Run locally
 
-Open `index.html` directly in any modern browser. The portfolio is self-contained: no build, backend, registration or paid API required.
+Open `index.html` directly in a modern browser. The portfolio is self-contained: no build, backend, registration or paid API required. Interactive previews use fictional or recorded example data, not live corporate or employee data.
 
 ## Deployment
 
-For GitHub Pages choose **Settings → Pages → Deploy from a branch → main → /(root)**. The site uses relative paths and no application secrets.
+GitHub Pages serves the `main` branch from `/(root)`.
 
 [GitHub profile](https://github.com/Aymon2210)
