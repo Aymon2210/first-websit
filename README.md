@@ -2,7 +2,7 @@
 
 [Live portfolio](https://aymon2210.github.io/first-websit/) · [Project and skills directory](https://aymon2210.github.io/first-websit/#projects)
 
-A personal technology portfolio set in an illustrated Tokyo nightscape, with three districts for operations and infrastructure, collaborative university applications, and academic research. The site includes four interactive evidence replays, detailed technical case studies, two research write-ups, and skills, education and experience profiles.
+A personal technology portfolio set in an illustrated Tokyo nightscape. A native scroll-controlled walk animates an eight-frame cel-style character, pans through four painted environments and reveals eight destinations one at a time. Visitors can enter a destination, return to their previous position or go straight to the project directory. The site includes four interactive evidence replays, detailed technical case studies, two research write-ups, and skills, education and experience profiles.
 
 ## Projects
 
@@ -19,5 +19,7 @@ The project pages distinguish individual and team contributions, verified eviden
 
 ## Development
 
-The site is static HTML/CSS/JavaScript with relative WebP assets and no external JavaScript dependency or audio. GitHub Pages serves the repository root. Open `index.html` in a browser or use a local static HTTP server. Keyboard-accessible controls, reduced-motion CSS, and portrait-specific street artwork support different viewing preferences.
+The site is static HTML/CSS/JavaScript with relative WebP assets and no external JavaScript dependency or audio. GitHub Pages serves the repository root. Open `index.html` in a browser or use a local static HTTP server. Native scrolling, keyboard-accessible previous/next controls, reduced-motion support, and portrait-specific street artwork support different viewing preferences. Scroll position selects a walk-cycle frame, camera position and active destination using requestAnimationFrame; no wheel or touch input is intercepted. The illustrated character and scenes are original art assets.
+
+Design reading: [Herdl — Samuel Day scroll-led portfolio](https://herdl.com/inside-the-mind-of-samuel-day/) and [MDN — Scroll progress animations](https://developer.mozilla.org/en-US/blog/scroll-progress-animations-in-css/).
 
