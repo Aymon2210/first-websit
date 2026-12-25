@@ -63,145 +63,93 @@ const walkStops=[
  {key:'about',area:'Education &amp; experience',kicker:'08 · Professional background',title:'Education and experience',summary:'From Bangladesh to Tokyo International University, a full tuition scholarship and practical experience in restaurant operations.',tags:['Digital business','Leadership','Communication'],proof:'Expected graduation · August 2027',action:'View experience and education',side:'right',x:35,y:83,size:.26}
 ];
 let walkPx=0,walkUnit=480,walkIdx=-1,walkRaf=0,walkReady=false,walkActive=false,walkP=0;
-let visualWalkPx=0,lastWalkTick=0,walkGait=0,walkViewportW=0,walkViewportH=0,lastCameraPair='',lastFrame=-1;
-let lastScrollInput=0,visualBlend=0,blendPair=-1,blendSettling=false;
 const walkClamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const walkLerp=(a,b,t)=>a+(b-a)*t;
 const walkSmooth=t=>{t=walkClamp(t,0,1);return t*t*(3-2*t)};
-// The street art is independent of project interiors. Each destination has its own physical setting.
-const walkPlaces=[
- {slug:'arrival',label:'Tokyo · Evening arrival',wide:'walk-street.webp',portrait:'walk-street-mobile.webp',x:50,mx:50},
- {slug:'dining',label:'Restaurant alley · 飲食街',wide:'city-dining.webp',portrait:'city-dining-mobile.webp',x:50,mx:47},
- {slug:'network',label:'Network & rail district · 通信街',wide:'city-network.webp',portrait:'city-network-mobile.webp',x:50,mx:43},
- {slug:'market',label:'Neighborhood market · 商店街',wide:'cel-district.webp',portrait:'cel-district-mobile.webp',x:52,mx:50},
- {slug:'career',label:'Career studio street · 学びの街',wide:'city-career.webp',portrait:'city-career-mobile.webp',x:50,mx:46},
- {slug:'financial',label:'Telecommunications & research district · 研究街',wide:'city-financial.webp',portrait:'city-financial-mobile.webp',x:50,mx:57},
- {slug:'property',label:'Residential neighborhood · 住宅街',wide:'city-property.webp',portrait:'city-property-mobile.webp',x:50,mx:45},
- {slug:'electronics',label:'Electronics district · 電気街',wide:'city-electronics.webp',portrait:'city-electronics-mobile.webp',x:50,mx:56},
- {slug:'river',label:'Riverside · 川辺',wide:'walk-river.webp',portrait:'walk-river-mobile.webp',x:35,mx:44}
-];
-const loadedWalkArt=new Map(), artRequests=new Map();
-let walkLayers=[];
-function loadWalkArt(i){
- const place=walkPlaces[i];if(!place)return;
- const path=walkViewportW<=800?place.portrait:place.wide;
- const layer=walkLayers[i];if(!layer)return;
- if(loadedWalkArt.get(i)===path||artRequests.get(i)===path)return;
- artRequests.set(i,path);
- const img=new Image();img.decoding='async';img.src=path;
- const ready=()=>{if(artRequests.get(i)!==path)return;layer.style.backgroundImage='url("'+path+'")';loadedWalkArt.set(i,path);artRequests.delete(i);if(walkActive)requestWalkFrame()};
- const fallback=()=>{if(artRequests.get(i)!==path)return;artRequests.delete(i);if(path!==place.wide){const fallbackImage=new Image();fallbackImage.src=place.wide;fallbackImage.onload=()=>{layer.style.backgroundImage='url("'+place.wide+'")';loadedWalkArt.set(i,path);if(walkActive)requestWalkFrame()}}};
- if(img.complete&&img.naturalWidth)ready();else {img.onload=ready;img.onerror=fallback}
-}
-function warmWalkArt(pos){
- const lo=walkClamp(Math.floor(pos),0,8);
- // Decode current and next two scenes before they come into view. Previous is retained for reverse scrolling.
- for(const i of [lo,lo+1,lo+2,lo-1])if(i>=0&&i<walkPlaces.length)loadWalkArt(i);
-}
-function cancelWalkFrame(){if(walkRaf)cancelAnimationFrame(walkRaf);walkRaf=0;lastWalkTick=0}
 function sizeWalk(){
  const sc=$('#walk-scroller');if(!sc||sc.hidden)return;
  const old=walkUnit,prev=walkActive?sc.scrollTop/old:walkPx/old;
- walkViewportW=sc.clientWidth;walkViewportH=sc.clientHeight;
- walkUnit=Math.max(470,Math.min(800,Math.round(walkViewportH*.88)));
- $('#walk-stage').style.height=walkViewportH+'px';$('#walk-track').style.height=(walkViewportH+walkUnit*(walkStops.length-1))+'px';
+ walkUnit=Math.max(420,Math.min(690,Math.round(sc.clientHeight*.80)));
+ $('#walk-stage').style.height=sc.clientHeight+'px';$('#walk-track').style.height=(sc.clientHeight+walkUnit*(walkStops.length-1))+'px';
  const snap=$('#walk-snaps');snap.replaceChildren();
  walkStops.forEach((_,i)=>{const el=document.createElement('div');el.className='walk-snap';el.style.top=(i*walkUnit)+'px';snap.append(el)});
- sc.scrollTop=walkClamp(prev,0,8)*walkUnit;walkPx=sc.scrollTop;visualWalkPx=walkPx;
- warmWalkArt(walkPx/walkUnit);paintWalk(true);
+ sc.scrollTop=walkClamp(prev,0,8)*walkUnit;walkPx=sc.scrollTop;
+ paintWalk();
 }
-function requestWalkFrame(){
- if(walkRaf||!walkActive||$('#walk-scroller').hidden)return;
- walkRaf=requestAnimationFrame(walkTick);
-}
-function walkTick(now){
- walkRaf=0;const sc=$('#walk-scroller');if(!walkActive||sc.hidden){lastWalkTick=0;return}
- // Smooth only presentation. Native touch, trackpad, mouse wheel, and keyboard scroll remain in control.
- const dt=lastWalkTick?Math.min(50,now-lastWalkTick):16.7;lastWalkTick=now;
- walkPx=sc.scrollTop;const diff=walkPx-visualWalkPx;
- const before=visualWalkPx;
- if(reduce||Math.abs(diff)<.28)visualWalkPx=walkPx;
- else visualWalkPx+=diff*(1-Math.exp(-dt/76));
- const travelled=visualWalkPx-before;
- // Spatial gait keeps the same eight-frame cel sprite, with a cap preventing skipped poses on fast mouse wheels.
- if(!reduce&&Math.abs(travelled)>.08)walkGait+=Math.min(dt/82,Math.abs(travelled)/19);
- const idle=(now-lastScrollInput>160&&Math.abs(walkPx-visualWalkPx)<=1.0);
- paintWalk(false,dt,idle);
- if(Math.abs(walkPx-visualWalkPx)>.28||!idle||blendSettling)requestWalkFrame();
- else {visualWalkPx=walkPx;lastWalkTick=0;paintWalk(true,dt,true)}
-}
-function paintWalk(immediate=false,dt=16.7,idle=true){
+function paintWalk(){
  const sc=$('#walk-scroller');if(!sc||sc.hidden)return;
- const pos=walkClamp(visualWalkPx/walkUnit,0,8);walkP=pos;
+ walkPx=sc.scrollTop;
+ const pos=walkClamp(sc.scrollTop/walkUnit,0,8);walkP=pos;
  const a=Math.floor(pos),b=Math.min(8,a+1),frac=pos-a;
- // While moving, the plates dissolve; when the user pauses between chapters, finish the dissolve into the visible chapter without moving the real scroll position.
- const blendTarget=(reduce||idle)?(frac>=.5?1:0):walkSmooth((frac-.08)/.84);
- if(immediate||reduce||blendPair!==a){visualBlend=blendTarget;blendPair=a}else visualBlend+=(blendTarget-visualBlend)*(1-Math.exp(-dt/95));
- if(Math.abs(visualBlend-blendTarget)<.004)visualBlend=blendTarget;
- blendSettling=Math.abs(visualBlend-blendTarget)>.004;
- const blend=visualBlend;
- const idx=walkClamp(Math.round(pos),0,8),st=walkStops[idx];
- const stage=$('#walk-stage'),isMobile=walkViewportW<=800;
+ let idx=walkClamp(Math.round(pos),0,8);const st=walkStops[idx];
+ // One continuous camera and one actor; painted backdrops dissolve over an opaque base.
+ // The crossfade layer is revealed gradually over roughly one full scrolling interval.
+ const group1=walkSmooth((pos-1.91)/1.18),group2=walkSmooth((pos-3.91)/1.18),group3=walkSmooth((pos-6.85)/1.15);
+ const weights=[1,group1,group2,group3];
+ const stage=$('#walk-stage'), isMobile=sc.clientWidth<=800;if(stage.scrollTop)stage.scrollTop=0;
  const progress=pos/8;
- warmWalkArt(pos);
- // Only the outgoing and incoming plates are rendered. If an asset is still decoding, hold the previous plate, never black.
- let low=loadedWalkArt.has(a)?a:(Number(stage.dataset.visiblePlate)||0);
- if(!walkLayers[low])low=0;
- let high=loadedWalkArt.has(b)?b:low;
- const incoming=high!==low?blend:0;
- const streetX=walkLerp(isMobile?walkPlaces[a].mx:walkPlaces[a].x,isMobile?walkPlaces[b].mx:walkPlaces[b].x,blend);
- const x=streetX+Math.sin(pos*Math.PI*.58)*.75;
- // Continuous camera drift and perspective with no per-stop reset. Tiny motion avoids exaggerating perspective.
- const scale=1.045+.09*progress,pan=Math.sin(pos*.8)*(isMobile?.55:1.05),y=-.9*progress;
- const transform=reduce?'none':'translate3d('+pan.toFixed(2)+'%, '+y.toFixed(2)+'%,0) scale('+scale.toFixed(3)+')';
- const pair=low+':'+high;
- if(pair!==lastCameraPair){lastCameraPair=pair;walkLayers.forEach((layer,i)=>{layer.style.visibility=(i===low||i===high)?'visible':'hidden';layer.style.zIndex=i===high?'-5':'-6';layer.style.opacity=i===low?'1':'0';layer.style.willChange=(i===low||i===high)?'transform,opacity':'auto'})}
- walkLayers[low].style.transform=transform;walkLayers[low].style.opacity='1';
- if(high!==low){walkLayers[high].style.transform=transform;walkLayers[high].style.opacity=incoming.toFixed(3)}
- stage.dataset.visiblePlate=String(incoming>.55?high:low);
+ const routeTurn=group3;
+ // The canal path bends left; otherwise stay near the middle of the pavement.
+ const streetX=50+Math.sin(pos*Math.PI*.58)*1.35;
+ const x=walkLerp(streetX,isMobile?44:35,routeTurn);
+ const cameraScale=1.035+.115*progress;
+ const cameraPan=Math.sin(pos*.65)*(isMobile?.65:1.2);
+ const cameraY=-1.15*progress;
+ $$('.walk-layer').forEach((layer,i)=>{
+  // Alpha compositing: never fade the outgoing layer to transparency underneath.
+  layer.style.opacity=weights[i].toFixed(3);
+  // All layers share the same camera coordinates, including during transitions.
+  layer.style.transform=reduce?'none':'translate3d('+cameraPan.toFixed(2)+'%, '+cameraY.toFixed(2)+'%,0) scale('+cameraScale.toFixed(3)+')';
+ });
  stage.style.setProperty('--intro-shade',(1-walkSmooth(pos/.85)).toFixed(3));
- // Keep constant size and foot position; only the existing sprite frame changes as you scroll.
  const figure=$('#walk-figure');
- const frame=reduce?0:Math.floor(walkGait)%8;
- if(frame!==lastFrame){lastFrame=frame;figure.style.setProperty('--walker-frame',(frame/7*100).toFixed(3)+'%');figure.dataset.frame=String(frame)}
- const gait=reduce?0:Math.sin(walkGait*Math.PI/2)*.2;
+ // Distance walked is global, not reset at a stop or backdrop transition.
+ const frame=reduce?0:Math.floor(sc.scrollTop/18)%8;
+ const gait=reduce?0:Math.sin(frame*Math.PI/2)*.14;
+ figure.style.setProperty('--walker-frame',(frame/7*100).toFixed(3)+'%');
  figure.style.setProperty('--walker-x',(x+gait).toFixed(2)+'%');
  figure.style.setProperty('--walker-y',isMobile?'82.5%':'84%');
- const height=walkClamp(walkViewportH*(isMobile?.195:.215),isMobile?96:122,isMobile?158:196);
+ // Lock the silhouette to a single consistent size for this viewport.
+ // Only resizing the viewport changes the height, never navigation or scenery.
+ const height=walkClamp(sc.clientHeight*(isMobile?.195:.215),isMobile?96:122,isMobile?158:196);
  figure.style.setProperty('--walker-h',Math.round(height)+'px');
+ figure.dataset.frame=String(frame);
  $('#walk-progress-fill').style.width=(pos/8*100).toFixed(2)+'%';
  $('#walk-progress').setAttribute('aria-valuenow',pos.toFixed(2));
+ $('#walk-count').textContent=idx===0?'Start of walk':'Stop '+idx+' of 8';$('#walk-instruction').textContent=idx===8?'End of the walk':'Scroll or swipe up to explore';
+ $('#walk-prev').hidden=idx===0;
+ $('#walk-next').innerHTML=idx===8?'Restart walk <span aria-hidden="true">↺</span>':'Continue <span aria-hidden="true">↓</span>';
  if(idx!==walkIdx){
-  walkIdx=idx;sc.dataset.stop=String(idx);stage.dataset.stop=String(idx);stage.dataset.place=walkPlaces[idx].slug;
-  $('#walk-count').textContent=idx===0?'Start of walk':'Stop '+idx+' of 8';
-  $('#walk-instruction').textContent=idx===8?'End of the walk':'Scroll or swipe up to explore';
-  $('#walk-prev').hidden=idx===0;$('#walk-next').innerHTML=idx===8?'Restart walk <span aria-hidden="true">↺</span>':'Continue <span aria-hidden="true">↓</span>';
-  $('#walk-location').textContent=walkPlaces[idx].label;
+  walkIdx=idx;sc.dataset.stop=String(idx);stage.dataset.stop=String(idx);
+  $('#walk-location').innerHTML=st.area;
   $('#walk-intro').hidden=idx!==0;
   const card=$('#walk-discovery');card.hidden=idx===0;
   if(idx>0){
-   card.dataset.side=st.side;card.dataset.key=st.key;
-   $('#destination-mark').textContent=({restaurant:'FLOOR PLAN / 配置',server:'NOC / 障害調査',grocer:'STOCK / 在庫',career:'STUDIO / 面接',analytics:'RESEARCH / 予測',property:'DATA / 不動産',skills:'WORKSPACE / 技術',about:'RIVERSIDE / 経歴'})[st.key]||'';
-   $('#walk-kind').textContent=st.kicker;$('#walk-title').textContent=st.title;$('#walk-summary').textContent=st.summary;$('#walk-proof').textContent=st.proof;
+   card.dataset.side=st.side;card.dataset.key=st.key;warmProject(st.key);$('#destination-mark').textContent=({restaurant:'FLOOR PLAN / 配置',server:'NOC / 障害調査',grocer:'STOCK / 在庫',career:'STUDIO / 面接',analytics:'RESEARCH / 予測',property:'DATA / 不動産',skills:'WORKSPACE / 技術',about:'RIVERSIDE / 経歴'})[st.key]||'';
+   $('#walk-kind').textContent=st.kicker;
+   $('#walk-title').textContent=st.title;$('#walk-summary').textContent=st.summary;
+   $('#walk-proof').textContent=st.proof;
    const tags=$('#walk-stack');tags.replaceChildren();st.tags.forEach(t=>{const chip=document.createElement('span');chip.textContent=t;tags.append(chip)});
    $('#walk-visit').textContent=st.action;$('#walk-visit').dataset.open=st.key;
    card.classList.remove('arrived');requestAnimationFrame(()=>card.classList.add('arrived'));
   }
  }
  const dist=Math.abs(pos-idx);
- $('#walk-discovery').style.setProperty('--card-alpha',reduce?'1':String(Math.max(.91,1-dist*.14)));
- $('#walk-discovery').style.setProperty('--card-rise',reduce?'0px':(dist*5).toFixed(1)+'px');
+ if(!reduce){
+  $('#walk-discovery').style.setProperty('--card-alpha',String(Math.max(.91,1-dist*.18)));
+  $('#walk-discovery').style.setProperty('--card-rise',(dist*10).toFixed(1)+'px');
+ }else{$('#walk-discovery').style.setProperty('--card-alpha','1');$('#walk-discovery').style.setProperty('--card-rise','0px')}
 }
 function scrollWalkTo(i,animate=true){const sc=$('#walk-scroller');sc.scrollTo({top:walkClamp(i,0,8)*walkUnit,behavior:reduce||!animate?'instant':'smooth'})}
 function showWalk(target=null){
- const sc=$('#walk-scroller');let wasHidden=sc.hidden;sc.hidden=false;sc.inert=false;world.hidden=true;walkActive=false;cancelWalkFrame();
+ const sc=$('#walk-scroller');let wasHidden=sc.hidden;sc.hidden=false;sc.inert=false;world.hidden=true;walkActive=false;
  if(target!==null)walkPx=target*walkUnit;
  if(wasHidden){sizeWalk();sc.scrollTop=walkClamp(walkPx,0,walkUnit*8)}
- visualWalkPx=sc.scrollTop;walkPx=sc.scrollTop;walkActive=true;walkIdx=-1;lastFrame=-1;lastCameraPair='';blendPair=-1;lastScrollInput=0;warmWalkArt(walkPx/walkUnit);paintWalk(true);sc.focus({preventScroll:true});
+ walkActive=true;walkIdx=-1;paintWalk();sc.focus({preventScroll:true});
 }
 function hideWalk(){
  const sc=$('#walk-scroller');if(!sc.hidden)walkPx=sc.scrollTop;
- sc.hidden=true;sc.inert=false;world.hidden=false;walkActive=false;cancelWalkFrame();
+ sc.hidden=true;sc.inert=false;world.hidden=false;walkActive=false;
 }
 function rememberWalkStop(k){
  const sc=$('#walk-scroller');const i=walkStops.findIndex(x=>x.key===k);
@@ -213,14 +161,18 @@ function goWalkStop(i,hash='street',doHash=true){
 }
 function initWalk(){
  if(walkReady)return;walkReady=true;
- const sc=$('#walk-scroller');const stage=$('#walk-stage');walkLayers=Array.from(stage.querySelectorAll('.walk-layer'));
- stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}},{passive:true});
- $('#walk-ticks')?.remove();for(let i=1;i<8;i++){let t=document.createElement('i');t.style.left=(i/8*100)+'%';$('.walk-ticks').append(t)}
- sc.addEventListener('scroll',()=>{walkPx=sc.scrollTop;lastScrollInput=performance.now();requestWalkFrame()},{passive:true});
- let resizeRaf=0;const onResize=()=>{if(sc.hidden)return;if(resizeRaf)cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(()=>{resizeRaf=0;if(!sc.hidden){cancelWalkFrame();sizeWalk()}})};addEventListener('resize',onResize,{passive:true});
- $('#walk-begin').addEventListener('click',()=>scrollWalkTo(1));$('#walk-next').addEventListener('click',()=>scrollWalkTo(walkIdx===8?0:walkIdx+1));$('#walk-prev').addEventListener('click',()=>scrollWalkTo(walkIdx-1));
- // No wheel/touch interception; native momentum continues, with proximity snapping only.
- showWalk(0);warmWalkArt(0);
+ const sc=$('#walk-scroller');const stage=$('#walk-stage');stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}},{passive:true});
+ $('#walk-ticks')?.remove();
+ for(let i=1;i<8;i++){let t=document.createElement('i');t.style.left=(i/8*100)+'%';$('.walk-ticks').append(t)}
+ sc.addEventListener('scroll',()=>{if(!walkRaf)walkRaf=requestAnimationFrame(()=>{walkRaf=0;paintWalk()})},{passive:true});
+ const onResize=()=>{if(!sc.hidden)sizeWalk()};
+ addEventListener('resize',onResize,{passive:true});
+ $('#walk-begin').addEventListener('click',()=>scrollWalkTo(1));
+ $('#walk-next').addEventListener('click',()=>scrollWalkTo(walkIdx===8?0:walkIdx+1));
+ $('#walk-prev').addEventListener('click',()=>scrollWalkTo(walkIdx-1));
+ // Native scrolling, including touch, trackpad, wheel and keyboard, drives the entire experience.
+ // Suppress all motion embellishment in reduced-motion mode, retaining the same content and direct links.
+ showWalk(0);
 }
 
 function routeFromHash(){let alias=decodeURIComponent(location.hash.slice(1)).toLowerCase(),isDetail=alias.endsWith('-details'),k=routes[isDetail?alias.slice(0,-8):alias]||'street';if(isDetail&&films.includes(k)){openCase(k,true);return}if(k==='profile'){profile(false);return}$('#profile').hidden=true;clearTravel();stop();if(k==='street'){street(false);return}if(k==='district'||k==='research'){goWalkStop(k==='district'?3:5,k,false);return}rememberWalkStop(k);hideViews();scene=k;world.classList.remove('travelling','go-restaurant','go-server','go-about','go-district','go-grocer','go-career','go-research','go-analytics','go-property','go-skills','go-library');swap(k);$('#journey').hidden=true;$('#'+k).hidden=false;$('#back').hidden=false;$('#back').textContent=backLabel(k);if(films.includes(k)){render(0);begin(D)}if(alias==='learning')setTimeout(()=>$('#learning-focus').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}),100)}
