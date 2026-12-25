@@ -96,3 +96,13 @@ the confirmed bilingual crew-training experience.
 - The versioned stylesheet bundle `portfolio-v17.css` brings the component cascade together into a single network request; source component styles remain in the repository. The active HTML uses `portfolio-navigation-v17.js` and `project-world-v17.js`; prior versions remain available in history.
 
 Run `node verify-room-state.cjs` for nine room-state checks, including the computed allocation, recorded incident/recovery, and privacy of interview inputs. Run `python verify-portfolio.py` from the repository root to check duplicate IDs, referenced assets, direct links, language and project coverage, and JavaScript syntax (requires Node.js on PATH). This is a static preflight, not a substitute for interactive browser checks.
+
+### Interaction polish (v18)
+An explicit in-scene Start walking control activates a steady, optional
+autoplay. Stop and Resume preserve the current location; scrolling manually,
+opening a project, leaving the walk, or reaching the end stops autoplay.
+In scenery mode, all six project rooms fit the full illustration within
+the available viewport, with the reactive displays aligned to the art.
+The archive and biography use gentle one-time entrance transitions and a
+scroll-linked chapter rail without overriding native scrolling. Reduced-motion
+preferences are honored.

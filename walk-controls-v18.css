@@ -1,0 +1,43 @@
+/* Clear invitation inside the actual night scene. Small, intentional railway
+   signage, not a modal, tutorial overlay or mandatory gesture. */
+#walk-autoplay-v18 {
+  position:absolute;top:clamp(12px,2.3vh,23px);left:clamp(12px,2.2vw,29px);
+  z-index:14;pointer-events:auto;isolation:isolate;
+  max-width:min(285px,calc(100% - 24px));padding:11px 12px 12px;
+  border:1px solid #d4b27c99;border-left:3px solid #e7c48a;border-radius:9px;
+  background:linear-gradient(135deg,#14232bf0,#101b25ed);
+  color:#f4e6ce;box-shadow:0 7px 24px #0a101b6b;
+  text-shadow:none;text-align:left;
+}
+#walk-autoplay-v18[hidden],#walk-autoplay-v18 button[hidden]{display:none!important}
+#walk-autoplay-v18 .walk-auto-caption{font-size:10px;font-weight:650;letter-spacing:.15em;color:#efc98c;line-height:1.2}
+#walk-autoplay-v18 .walk-auto-hint{font-size:13px;line-height:1.33;margin:5px 0 9px;font-weight:500;color:#f0e7d9}
+#walk-autoplay-v18 .walk-auto-actions{display:flex;gap:8px}
+#walk-autoplay-v18 button{
+  display:inline-flex;justify-content:center;align-items:center;min-height:44px;
+  border-radius:6px;cursor:pointer;font-size:14px;font-weight:700;
+  padding:8px 15px;line-height:1.2;text-indent:0;white-space:nowrap;
+}
+#walk-start-auto-v18{border:1px solid #efce9a;background:#f0d6a8;color:#14212b}
+#walk-stop-auto-v18{border:1px solid #e8bd9a;background:#382b29;color:#ffdfba}
+#walk-autoplay-v18 button:focus-visible {outline:3px solid #f9e2ad;outline-offset:3px}
+#walk-autoplay-v18[data-state="walking"]{padding:8px 9px;max-width:235px;border-left-color:#e8ae89}
+#walk-autoplay-v18[data-state="walking"] .walk-auto-caption{display:none}
+#walk-autoplay-v18[data-state="walking"] .walk-auto-hint{font-size:11px;margin:0 0 5px;color:#d6d7cf}
+#walk-autoplay-v18[data-state="walking"] button {min-height:37px;font-size:12px;padding:7px 10px}
+#walk-auto-start{display:none!important} /* Notes' principal Start now performs genuine autoplay. */
+@media(max-width:650px){
+ #walk-autoplay-v18 {top:10px;left:10px;max-width:min(245px,calc(100% - 20px));padding:8px 9px 9px}
+ #walk-autoplay-v18 .walk-auto-caption{font-size:9px}
+ #walk-autoplay-v18 .walk-auto-hint{font-size:12px;margin:4px 0 7px}
+ #walk-autoplay-v18 button{min-height:44px;font-size:13px;padding:8px 11px}
+ #walk-autoplay-v18[data-state="walking"] {max-width:200px}
+ #walk-autoplay-v18[data-state="walking"] button {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ #walk-autoplay-v18{transition:none}
+}
+/* The artwork starts behind the fixed portfolio header at the walk's anchor.
+   Keep the complete instruction and its control in the unobstructed area. */
+#walk-autoplay-v18{top:calc(var(--header-height,60px) + 12px)}
+@media(max-width:650px){#walk-autoplay-v18{top:calc(var(--header-height,46px) + 8px)}}
