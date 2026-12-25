@@ -34,3 +34,13 @@ The website is buildless HTML/CSS/JavaScript, with no external JavaScript depend
 Open `index.html` in a browser or serve the repository root with a local static HTTP server. Keyboard-accessible previous/next controls supplement native wheel and touch scrolling. The site supports reduced motion, responsive street framing and direct hash links. The illustrated character and scenes are original art assets.
 
 Design reading: [Herdl — Samuel Day scroll-led portfolio](https://herdl.com/inside-the-mind-of-samuel-day/) and [MDN — Scroll progress animations](https://developer.mozilla.org/en-US/blog/scroll-progress-animations-in-css/).
+
+### Journey release (v13)
+The portfolio opens on a professional bilingual greeting and an illustrated
+welcome panel. One scrollable page contains the welcome, a sticky scroll-linked
+Tokyo walk, then a conventional project index and career links. Visitors can
+skip directly to the directory, browse demos, go back to their original location,
+or replay the journey. The ending fades into a personal statement and continues
+to the directory rather than forcing a loop. Traffic uses one lane, a common
+wheel baseline and equally spaced vehicles moving at the same speed. The
+foreground sidewalk is wider; project notes remain separate from the scenery.

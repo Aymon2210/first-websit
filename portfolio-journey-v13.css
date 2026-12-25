@@ -1,0 +1,114 @@
+/* The portfolio is now a real three-part page: welcome, optional sticky
+   cinematic journey, and a conventional, accessible project directory. */
+:root{--paper:#e7d9bc;--ink:#101d28;--muted:#adc4c5}
+.walk-scroller{background:#0c1722;scroll-snap-type:none;scrollbar-gutter:stable}
+.walk-track{height:calc(100% + var(--walk-distance,0px));min-height:100%}
+.walk-stage{position:sticky!important;top:0!important;bottom:auto!important;left:auto!important;right:auto!important;height:100%!important;max-height:100dvh;min-height:0;inset-block-start:0!important}
+header .brand{background:transparent;border:0;padding:0;cursor:pointer;text-align:left;pointer-events:auto}
+.welcome{position:relative;min-height:92%;padding:calc(var(--header-height) + clamp(28px,5vh,64px)) clamp(22px,6vw,100px) 24px;background:radial-gradient(ellipse at 12% 8%,#233542 0%,transparent 52%),#0d1924;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #b3a07d4d}
+.welcome-grid{width:100%;max-width:1390px;margin:auto;display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(24px,5vw,80px);align-items:center}
+.welcome-copy{max-width:650px;min-width:0}
+.welcome-overline{font-size:10px;letter-spacing:.18em;color:#b7c7c5;display:flex;align-items:center;gap:8px;margin-bottom:clamp(18px,4vh,36px)}
+.status-dot{height:7px;width:7px;flex:none;background:#dfbd82;box-shadow:0 0 12px #d6b57980;border-radius:50%}
+.greeting{font:400 clamp(16px,2vw,25px)/1.45 system-ui;color:#9ec6c9;margin-bottom:.3em}
+#welcome-name{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(66px,8.4vw,132px);line-height:.91;letter-spacing:-.055em;color:var(--paper)}
+#welcome-name em{font-weight:400;font-style:normal;color:#f5ebd6}
+.welcome-role{font-weight:600;font-size:clamp(16px,2vw,23px);line-height:1.25;color:#e8e1d1;margin-top:25px}
+.welcome-bio{font-size:clamp(14px,1.3vw,17px);line-height:1.66;color:#bdc9cb;margin-top:13px;max-width:520px}
+.welcome-facts{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#c7d4d2;margin-top:16px}
+.welcome-facts span{border-bottom:1px solid #7d9ca45c;padding:4px 1px}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.welcome-actions button,.directory-actions a,.portfolio-end button{border:1px solid #b9a98c8c;border-radius:2px;padding:12px 15px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:43px}
+.welcome-actions .entry-primary{background:#e2cfab;color:#16232d;border-color:#e2cfab}
+.welcome-actions .entry-secondary,.portfolio-end button{background:#172b38;color:#ebdec3}
+.welcome-actions button:hover,.directory-actions a:hover,.portfolio-end button:hover{filter:brightness(1.12)}
+.welcome-quick{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:#d6c8ad}
+.welcome-quick a{border-bottom:1px solid #a595796f;padding-bottom:2px}
+.welcome-art{margin:0;position:relative;isolation:isolate;border:1px solid #b8a7867d;box-shadow:0 20px 70px #03080f8a;background:#101c2a;overflow:hidden}
+.welcome-art img{width:100%;height:clamp(280px,54dvh,650px);display:block;object-fit:cover;object-position:52% 50%}
+.welcome-art figcaption{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;color:#d7c7a9;background:#122331;font-size:10px;letter-spacing:.13em}
+.welcome-bottom{max-width:1390px;width:100%;margin:30px auto 0;display:flex;align-items:center;gap:14px;font-size:9px;letter-spacing:.14em;color:#9db0b4}
+.welcome-bottom i{flex:1;height:1px;background:#7d8e9252}
+.city-heading{font:400 clamp(30px,4.2vw,55px)/1.02 Georgia,serif;color:#eadbbd;margin:10px 0 14px}
+.walk-intro .hero-quick{margin-top:12px}
+.closing-words{position:relative;width:min(86%,660px);text-align:center;padding:18px;z-index:1;color:#e9d9bc}
+.closing-words small{display:block;margin-bottom:22px;font-size:10px;letter-spacing:.23em;color:#c2cdd1}
+.closing-words span{display:block;font-size:clamp(26px,4.5vw,54px);line-height:1.18;letter-spacing:-.025em}
+.closing-words p{margin:22px auto 18px;max-width:430px;color:#c6d2d5;line-height:1.6;font-size:clamp(13px,1.6vw,17px)}
+.closing-words b{font-size:12px;letter-spacing:.14em;font-weight:500;text-transform:uppercase}
+.portfolio-directory.profile{position:relative!important;inset:auto!important;z-index:auto!important;overflow:visible!important;min-height:100%;height:auto!important;padding:calc(var(--header-height) + 48px) clamp(19px,5vw,80px) 30px;background:radial-gradient(ellipse at top left,#213944,transparent 45%),#0d1a24;color:#f1e8d6;scroll-margin-top:0}
+.directory-heading,.portfolio-end{max-width:1200px;margin:0 auto}
+.directory-heading{padding:0 0 32px;border-bottom:1px solid #a89b8055}
+.directory-heading>span{font-size:10px;letter-spacing:.21em;color:#9eb9bf}
+.directory-heading h2{font:400 clamp(44px,6.8vw,90px)/.99 Georgia,serif;letter-spacing:-.04em;margin:16px 0;color:#eddcc0}
+.directory-heading p{max-width:690px;font-size:16px;line-height:1.6;color:#c3cfd1}
+.directory-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.directory-actions a{background:#172b38}
+.portfolio-directory .profile-inner{max-width:1200px;margin:32px auto 0;padding:0;position:static}
+.portfolio-directory .profile-inner>h1{font:400 clamp(34px,5vw,58px)/1.1 Georgia,serif}
+.portfolio-directory .profile-inner>.eyebrow{color:#adc5c7}
+.portfolio-directory .index-card{background:#152837;border-color:#8b9c9c55}
+.portfolio-end{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #a89b8055;margin-top:44px;padding:26px 0}
+.portfolio-end strong{font-family:Georgia,serif;font-size:25px;font-weight:400}.portfolio-end p{font-size:13px;color:#aabec3;margin-top:4px}.portfolio-end>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.profile .profile-close{display:none}
+#profile[hidden]{display:none!important}
+#directory-content .profile-inner>.case-links:first-of-type{display:flex}
+#directory-content .index-card{min-width:0}
+#directory-content .demo-visual{display:block;width:100%;min-height:135px}
+#directory-content .mini-proof{margin:10px 0;max-width:none}
+#directory-content .case-links{display:flex;flex-wrap:wrap;gap:7px}
+/* Wider foreground pavement and a single one-way lane. Wheels share a
+   consistent visual baseline; traffic travels in a spaced stream. */
+.street-view{--street-feet:81.2%;--plate-h:94%}
+.street-plate.east-plate,.street-plate.river-plate{height:var(--plate-h)}
+.road-band{inset:86% 0 0;mask-image:linear-gradient(180deg,transparent 0%,#000 25%);background-position:center}
+.road-lane{display:none}
+.road-band::before{inset:2% 0 auto;background:#aeb5b44a;opacity:.5}
+.city-vehicle::before{animation:none!important;filter:brightness(.83) saturate(.77) drop-shadow(0 2px 2px #01050bbb)}
+.join-pole{bottom:18.7%}.tanuki{bottom:19.2%}.river-shine{bottom:21%}.shop-bloom{transform:translateY(8%)}
+@media(max-width:850px){
+ .welcome{padding:calc(var(--header-height) + 24px) 19px 20px;min-height:92%}
+ .welcome-grid{grid-template-columns:1fr;gap:21px}
+ .welcome-overline{font-size:9px;letter-spacing:.12em;margin-bottom:12px}
+ .greeting{font-size:17px}
+ #welcome-name{font-size:clamp(43px,12.3vw,75px);line-height:.99;letter-spacing:-.047em}
+ #welcome-name br{display:none}
+ .welcome-role{font-size:16px;margin-top:13px}
+ .welcome-bio{font-size:13px;line-height:1.5;margin-top:8px}
+ .welcome-facts{font-size:10px;margin-top:8px}
+ .welcome-actions{margin-top:16px;gap:6px}
+ .welcome-actions button{min-height:41px;font-size:12px;padding:9px 11px;gap:8px}
+ .welcome-quick{margin-top:12px}
+ .welcome-art img{height:clamp(155px,30dvh,275px);object-position:center 58%}
+ .welcome-art figcaption{padding:9px;font-size:8px;letter-spacing:.10em}
+ .welcome-bottom{margin-top:16px;font-size:8px;gap:8px}
+ .welcome-bottom span:last-child{max-width:54%;text-align:right}
+ .city-heading{font-size:25px;margin:2px 0 4px}
+ .walk-intro .hero-quick{margin-top:4px}
+ .portfolio-directory.profile{padding:calc(var(--header-height) + 25px) 16px 20px}
+ .directory-heading h2{font-size:43px}
+ .directory-heading p{font-size:14px}
+ .directory-actions a{font-size:12px;padding:9px 11px;min-height:38px}
+ .portfolio-end{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:380px){.welcome-actions button{flex:1 1 100%}.welcome-grid{gap:15px}}
+@media(prefers-reduced-motion:reduce){.walk-scroller{scroll-behavior:auto!important}}
+.walk-stage{height:100dvh!important;max-height:100dvh}
+@supports not (height:100dvh){.walk-stage{height:100vh!important;max-height:100vh}}
+/* A curb-to-storefront pavement band gives people more room. Subtle wet
+   paving seams and the curb sit behind the cel sprites, not on top of them. */
+.street-view{--street-feet:84.6%;--plate-h:94%}
+.sidewalk-extension{position:absolute;inset:80.4% 0 0;height:8.5%;z-index:2;background:
+ linear-gradient(180deg,transparent 0%,#34333744 12%,transparent 38%,#171c2450 42%,transparent 44%,transparent 74%,#171c244f 76%,transparent 80%,#252d3566 91%,#a69b86 94%,#655f55 96%,#292f35 100%),
+ repeating-linear-gradient(90deg,transparent 0 56px,#101b2354 57px 58px),
+ linear-gradient(90deg,#88807530,#5c5b55c7 25%,#786c59ab 55%,#52575bc2),
+ url('road-surface-v11.webp') repeat-x 0 43%/auto 210%;mask-image:linear-gradient(180deg,transparent 0%,#000 25%);box-shadow:0 2px 3px #111b23}
+.road-band{inset:88.1% 0 0;mask-image:none}
+.road-band::before{inset:0 0 auto;opacity:.4}
+.road-traffic{z-index:0}
+.tanuki{bottom:16.7%}
+.directory-quick{max-width:1200px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.directory-quick button{position:relative;text-align:left;min-width:0;background:#1a303d;color:#e8dec9;border:1px solid #a8b5b56b;padding:16px 36px 16px 16px;border-radius:3px}
+.directory-quick b,.directory-quick small{display:block}.directory-quick b{font-size:19px;margin-bottom:5px}.directory-quick small{line-height:1.35;color:#b3c8cb;font-size:12px}.directory-quick span{position:absolute;right:14px;top:17px}
+.archive-title{font:400 clamp(34px,5vw,58px)/1.1 Georgia,serif;color:#eadbbf}
+@media(max-width:850px){.directory-quick{gap:7px}.directory-quick button{padding:10px 20px 10px 10px}.directory-quick b{font-size:16px}.directory-quick small{font-size:10px}.directory-quick span{right:7px;top:10px}}
