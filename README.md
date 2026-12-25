@@ -44,3 +44,18 @@ or replay the journey. The ending fades into a personal statement and continues
 to the directory rather than forcing a loop. Traffic uses one lane, a common
 wheel baseline and equally spaced vehicles moving at the same speed. The
 foreground sidewalk is wider; project notes remain separate from the scenery.
+
+### Experience release (v14)
+The main page has a text-led bilingual introduction, a one-viewport optional walk
+preview, and a normal document-like project archive with a full personal profile.
+The long scroll sequence only activates when explicitly entered; the persistent
+Skip walk button exits it. Each project is independently accessible. The language
+toggle localizes the main portfolio and dynamic project controls; technical
+identifiers and raw logs remain in their original form. The moving cel-painted
+street now includes a distant Skytree and original street fixtures. One vehicle
+is visible at a time, with a four-frame pedaling sprite and wheel movement.
+Project demos include a browser-executed matching exercise from the fictional
+ShiftFlow fixture, real recorded InfraWatch evidence, team project walkthroughs,
+and interactive comparison of academically reported research results. The
+property metrics and CV contributions reflect the original presentations and CV;
+the telecom comparison is not represented as an established performance win.
