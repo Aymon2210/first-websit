@@ -1,0 +1,387 @@
+
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));const world=$('#world'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;const mobile=matchMedia('(max-width: 800px) and (orientation: portrait)').matches;const images={street:mobile?'cel-street-mobile.webp':'cel-street.webp',entrance:'cel-entrance.webp','entrance-server':'cel-entrance-server.webp','entrance-grocer':'cel-entrance-grocer.webp','entrance-career':'cel-entrance-career.webp',restaurant:'cel-restaurant.webp',server:'cel-server.webp',about:'cel-riverside.webp',district:mobile?'cel-district-mobile.webp':'cel-district.webp',grocer:'cel-grocer.webp',career:'cel-career.webp',research:mobile?'research-city-mobile.webp':'research-city.webp',analytics:'telecom-lab.webp',property:'property-lab.webp',skills:'skills-lab.webp',library:'study-library.webp'};if(mobile)document.querySelector('#bg1').style.backgroundImage="url('cel-street-mobile.webp')";const warmImages=new Set();function warmImage(key){const path=images[key];if(!path||warmImages.has(path))return;warmImages.add(path);const img=new Image();img.decoding='async';img.src=path}
+function warmProject(key){warmImage(key);const entrance={restaurant:'entrance',server:'entrance-server',grocer:'entrance-grocer',career:'entrance-career'}[key];if(entrance)warmImage(entrance)}
+let scene='street',prevScene='street',cap=0,front=1,step=0,playing=false,timer=0,tick=0,started=0,left=4200,travelTimers=[],token=0,pausedForProfile=false;const D=4200;const films=['restaurant','server','grocer','career'];const hashes={street:'home',restaurant:'shiftflow',server:'infrawatch',about:'about',district:'district',grocer:'haule',career:'interview',profile:'projects',research:'research',analytics:'telecom-forecasting',property:'tokyo-property',skills:'skills',library:'education'};const routes={home:'street',shiftflow:'restaurant',infrawatch:'server',haule:'grocer',interview:'career',about:'about',story:'about',learning:'skills',skills:'skills',research:'research','telecom-forecasting':'analytics','tokyo-property':'property',education:'library',contact:'profile',projects:'profile',district:'district',restaurant:'restaurant',server:'server',grocer:'grocer',career:'career'};function hashFor(k){let h=hashes[k]||'home';if(location.hash!=='#'+h)history.pushState({scene:k},'',location.pathname+location.search+'#'+h)};
+function swap(key){let a=$('#bg'+front),b=$('#bg'+(3-front));b.style.backgroundImage="url('"+images[key]+"')";b.style.zIndex='-3';a.style.zIndex='-4';b.classList.add('on');a.classList.remove('on');front=3-front;world.dataset.scene=key}
+function stop(){clearTimeout(timer);clearInterval(tick);timer=tick=0;playing=false}
+function clearTravel(){travelTimers.forEach(clearTimeout);travelTimers=[];token++}
+let caseMode=null,casePaused=false;function hideViews(){hideSceneDock();hideWalk();caseMode=null;casePaused=false;$('#case-detail').hidden=true;['restaurant','server','about','grocer','career','district','research','analytics','property','skills','library'].forEach(k=>$('#'+k).hidden=true);$('#intro').hidden=true;$('#paths').hidden=true}
+function street(doHash=true){if(doHash)hashFor('street');clearTravel();stop();hideViews();$('#profile').hidden=true;$('#journey').hidden=true;world.classList.remove('travelling','go-restaurant','go-server','go-about','go-district','go-grocer','go-career','go-research','go-analytics','go-property','go-skills','go-library');scene='street';swap('street');$('#intro').hidden=true;$('#paths').hidden=true;$('#back').hidden=true;$('#back').textContent='Back to walk';showWalk()}
+function travel(k,doHash=true,peek=true){warmProject(k);if(k==='street'){street(doHash);return}if(k==='district'||k==='research'){goWalkStop(k==='district'?3:5,k,doHash);return}rememberWalkStop(k);if(!images[k]||k.startsWith('entrance'))return;if(doHash)hashFor(k);clearTravel();stop();const id=token;$('#profile').hidden=true;hideViews();$('#back').hidden=false;$('#journey-title').textContent=({restaurant:'ShiftFlow · Operations',server:'InfraWatch · Infrastructure',about:'Education and experience',district:'University team projects',grocer:'Haul-E · Inventory',career:'Interview Universe · Career studio',research:'Research district',analytics:'Telecommunications research lab',property:'Property analytics studio',skills:'Technical workspace',library:'University library'})[k];$('#journey').hidden=false;world.classList.remove('go-restaurant','go-server','go-about','go-district','go-grocer','go-career','go-research','go-analytics','go-property','go-skills','go-library');world.classList.add('travelling','go-'+k);
+function arrive(){if(id!==token)return;world.classList.remove('travelling','go-'+k);scene=k;swap(k);$('#back').textContent=backLabel(k);travelTimers.push(setTimeout(()=>{if(id!==token)return;$('#journey').hidden=true;$('#'+k).hidden=false;if(films.includes(k)){render(0)}showSceneDock(k,peek);if(peek)$('#scene-dock-toggle').focus({preventScroll:true});else $('#'+k+' h1')?.focus({preventScroll:true})},reduce?5:550))}
+if(reduce){arrive();return}const cut={restaurant:'entrance',server:'entrance-server',grocer:'entrance-grocer',career:'entrance-career'}[k];if(cut){travelTimers.push(setTimeout(()=>{if(id!==token)return;world.classList.remove('travelling');swap(cut);$('#journey-title').textContent='Entering…';},360));travelTimers.push(setTimeout(arrive,1200))}else travelTimers.push(setTimeout(arrive,820))}
+const dataShift=[['Baseline staffing','9 required','Nine positions covered','9 / 9','Positions filled<br>Normal fixture','In the normal lunch fixture, the optimizer covers all nine requested positions.'],['Increased demand and staff absences','16 required','Three absences in fixture','16','Positions required<br>Reallocation','Demand rises to sixteen positions. Three absences in the synthetic rush constrain available coverage.'],['Constraint-aware allocation','16 required','Seven positions assigned','7 / 16','9 gaps flagged<br>Rush result','Seven positions filled and nine gaps flagged. The team can see the shortfall rather than hiding it.']];
+let incidentIndex=1;
+function renderIncident(n){
+ const record=window.INCIDENT_EVIDENCE[incidentIndex], phase=n===2?record.recovered:record.observed, obs=record.observed;
+ const set=(id,v)=>{$('#'+id).textContent=v};
+ $$('.incident-tabs button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.incident)===incidentIndex)));
+ $('.incident-question').textContent=incidentIndex===1?'Both network connections are reachable. Why does the application return 503?':incidentIndex===0?'The gateway still responds. Which downstream component is unreachable?':'The application returns 200. Why is the request slow?';
+ set('lab-title',n===0?'Observed · '+record.name:n===1?'Diagnosis · '+obs.diagnosis.code.replaceAll('_',' '):'Recovery verified');
+ set('ev-gateway',phase.gateway_tcp.reachable?'REACHABLE':'UNREACHABLE');
+ set('ev-registry',phase.registry_tcp.reachable?'REACHABLE':'UNREACHABLE');
+ set('ev-db',phase.activation_persisted?'YES':'NO');
+ set('ev-http',phase.activation.status===null?'NO RESPONSE':String(phase.activation.status));
+ set('ev-latency',phase.activation.duration_ms.toFixed(2)+' ms');
+ set('ev-baseline',record.before.activation.duration_ms.toFixed(2)+' ms');
+ set('ev-request','REQ '+phase.request_id);
+ set('ev-trace-heading',n===2?'Recovery request log':'Correlated log evidence');
+ set('ev-trace',phase.trace.map(t=>t.service+' · '+t.operation+' | '+t.status+' | '+t.duration_ms+' ms'+(t.error?' | '+t.error:'')+(t.db_write_ms!==undefined?' | DB '+t.db_write_ms+' ms':'')).join('\n'));
+ set('ev-finding',n===2?'HTTP '+phase.activation.status+' · successful database persistence verified.':obs.diagnosis.evidence.join(' '));
+ set('ev-action',n===2?'The controlled fault was removed; a new request confirmed recovery.':n===1?obs.diagnosis.next_step:'A response code alone is insufficient. Compare the network probes with the request log.');
+ ['ev-gateway','ev-registry','ev-db','ev-http','ev-latency'].forEach(id=>$('#'+id).classList.remove('bad'));
+ if(!phase.registry_tcp.reachable)$('#ev-registry').classList.add('bad');
+ if(!phase.activation_persisted)$('#ev-db').classList.add('bad');
+ if(phase.activation.status!==200)$('#ev-http').classList.add('bad');
+ if(phase.activation.duration_ms>300)$('#ev-latency').classList.add('bad');
+}
+const dataHaul=[['Baseline inventory','360 g recorded','360 g','Current inventory','The recorded onion stock begins at 360 g. The team’s prototype checks how to handle changes to inventory.'],['Review proposed update','+500 g proposed','+500 g','Awaiting user confirmation','An AI-proposed purchase adds 500 g. The user must confirm that proposed change before the application applies it.'],['Inventory validation','860 g recorded','860 g','360 g + 500 g','The documented team demonstration confirms and validates the update: 360 g + 500 g = 860 g.']];const dataInterview=[['Interview practice question','Practice','Question / response / feedback','The collaborative prototype supports interview practice with a relevant question.'],['Sample candidate response','Reflect','Example answer','A sample answer describes an operational situation, the action taken and the priorities communicated.'],['Structured practice feedback','Improve','Illustrative feedback','A useful practice response identifies a concrete situation, explains personal action and clarifies the outcome. This example is hand-authored, not a live model result.']];
+function render(n){step=n;left=D;let sec=$('#'+scene);sec.querySelectorAll('[data-step]').forEach((x,i)=>{x.classList.toggle('active',n===i);x.setAttribute('aria-current',n===i?'step':'false')});if(scene==='restaurant'){const d=dataShift[n];['shift-title','shift-badge','shift-crew','shift-result','shift-status','shift-caption'].forEach((id,i)=>{if(id==='shift-status')$('#'+id).innerHTML=d[i];else $('#'+id).textContent=d[i]});$('#shift-result').classList.toggle('warn',n===2);$('#crew').innerHTML=Array.from({length:n===0?9:n===1?3:7},(_,i)=>'<i style="--i:'+i+'" class="'+(n===1?'absent':'')+'"></i>').join('');let fill=n===0?9:n===1?0:7,total=n===0?9:16;$('#slots').innerHTML=Array.from({length:16},(_,i)=>'<div style="--i:'+i+'" class="slot '+(i>=total?'inactive':i<fill?'filled':n===2?'gap':'')+'"><span>POS '+String(i+1).padStart(2,'0')+'</span><i></i></div>').join('');$('#slots').setAttribute('aria-label',n===1?'16 required, 3 absences':fill+' of '+total+' positions filled'+(n===2?', nine gaps flagged':''))}else if(scene==='server'){renderIncident(n)}else if(scene==='grocer'){let d=dataHaul[n];['haul-title','haul-state','haul-result','haul-status','haul-caption'].forEach((id,i)=>$('#'+id).textContent=d[i]);$('#onions').innerHTML=Array.from({length:n===0?3:n===1?7:7},(_,i)=>'<i class="onion '+(n===1&&i>=3?'adding':'')+'"></i>').join('');$$('#grocer [data-phase]').forEach((el,i)=>el.classList.toggle('active',i===n))}else if(scene==='career'){let d=dataInterview[n];['interview-title','interview-result','interview-status','interview-caption'].forEach((id,i)=>$('#'+id).textContent=d[i]);$('#answer-block').hidden=n<1;$('#feedback-block').hidden=n<2}progress(0);label()}
+function progress(frac){let b=$('#'+scene+' .progress div');if(b)b.style.width=(step+frac)/3*100+'%'}
+function label(){let b=$('#'+scene+' [data-play]');if(b)b.textContent=playing?'Pause':step===2?'Play again':'Play';let g=$('#'+scene+' .glass');if(g)g.classList.toggle('paused',!playing)}
+function advance(){if(!playing)return;if(step>=2){stop();progress(1);label();return}render(step+1);begin(D)}
+function begin(ms=D){clearTimeout(timer);clearInterval(tick);left=ms;started=performance.now();playing=true;label();timer=setTimeout(advance,ms);if(!reduce)tick=setInterval(()=>progress(Math.min(1,(D-left+performance.now()-started)/D)),130)}
+function pause(){left=Math.max(0,left-(performance.now()-started));stop();label()}
+function backLabel(k){return 'Back to walk'}
+function navigateBack(){if(caseMode){closeCase();return}street()}
+function openCase(k,route=false){if(!films.includes(k))return;if(route){rememberWalkStop(k);clearTravel();stop();hideViews();$('#profile').hidden=true;scene=k;swap(k);$('#'+k).hidden=false;$('#back').hidden=false;$('#back').textContent=backLabel(k);$('#journey').hidden=true;render(0)}casePaused=playing;if(playing)pause();caseMode=k;showSceneDock(k,false);$('#'+k).hidden=true;$('#case-detail').hidden=false;$('#case-detail').querySelectorAll('[data-case-content]').forEach(a=>a.hidden=a.dataset.caseContent!==k);$('#case-detail .case-sheet').scrollTop=0;$('#case-detail [data-case-close]').focus({preventScroll:true});if(location.hash!=='#'+hashes[k]+'-details')history.pushState({scene:k,detail:true},'',location.pathname+location.search+'#'+hashes[k]+'-details')}
+function closeCase(doHash=true){if(!caseMode)return;$('#case-detail').hidden=true;$('#'+scene).hidden=false;caseMode=null;showSceneDock(scene,false);if(doHash)hashFor(scene);if(casePaused&&films.includes(scene))begin(left||D);casePaused=false;$('#'+scene+' [data-case]')?.focus({preventScroll:true})}
+function profile(doHash=true){stopTour();if(caseMode)closeCase(false);if(!$('#walk-scroller').hidden)$('#walk-scroller').inert=true;prevScene=scene;if(doHash)hashFor('profile');if(playing){pause();pausedForProfile=true}else pausedForProfile=false;$('#profile').hidden=false;$('#profile').scrollTop=0;$('#profile-close').focus({preventScroll:true})}
+function closeProfile(doHash=true){$('#profile').hidden=true;$('#walk-scroller').inert=false;$('#express').focus({preventScroll:true});if(doHash)hashFor(scene);if(pausedForProfile&&films.includes(scene)&&!world.classList.contains('scene-peek'))begin(left||D);pausedForProfile=false}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.incident!==undefined&&scene==='server'){incidentIndex=Number(b.dataset.incident);stop();render(0);begin(D);return}if(b.dataset.case){openCase(b.dataset.case);return}if(b.dataset.caseRoute){openCase(b.dataset.caseRoute,true);return}if(b.hasAttribute('data-case-close')){closeCase();return}if(b.hasAttribute('data-index')){profile();return}if(b.dataset.open){if($('#profile').hidden===false)$('#profile').hidden=true;pausedForProfile=false;travel(b.dataset.open,true,!b.closest('.hero-quick,#profile,#walk-discovery')&&b.id!=='skills-nav')}if(b.id==='back'){navigateBack();return}if(b.id==='express')profile();if(b.id==='profile-close')closeProfile();if(b.hasAttribute('data-step')&&films.includes(scene)){stop();render(Number(b.dataset.step));if(step===2)progress(1)}if(b.hasAttribute('data-play')&&films.includes(scene)){if(playing)pause();else if(step===2){render(0);begin(D)}else begin(left||D)}if(b.hasAttribute('data-replay')&&films.includes(scene)){stop();render(0);begin(D)}if(b.hasAttribute('data-skip')&&films.includes(scene)){stop();render(2);progress(1)}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#profile').hidden)closeProfile();else if(caseMode)closeCase();else if(scene!=='street'||!$('#journey').hidden)navigateBack()}});
+
+
+
+let sceneDockPaused=false;
+const sceneNames={restaurant:'ShiftFlow',server:'InfraWatch',grocer:'Haul-E',career:'Interview Universe',analytics:'Grameenphone',property:'Tokyo property sale prices',skills:'Technical skills',about:'Education and experience',library:'Academic work'};
+function hideSceneDock(){world.classList.remove('scene-peek');$('#scene-dock').hidden=true;sceneDockPaused=false}
+function showSceneDock(k,peek){const dock=$('#scene-dock');if(!sceneNames[k]){hideSceneDock();return}dock.hidden=false;$('#scene-dock-title').textContent=sceneNames[k];$('#scene-dock-label').textContent=caseMode?'Technical evidence':'Inside the location';setScenePeek(peek)}
+function setScenePeek(peek){
+ const button=$('#scene-dock-toggle');
+ world.classList.toggle('scene-peek',peek);
+ button.setAttribute('aria-expanded',String(!peek));
+ button.textContent=peek?(caseMode?'Read evidence ↑':'View '+(films.includes(scene)?'project':'details')+' ↑'):'↓ View scenery';
+ if(peek){sceneDockPaused=playing;if(playing)pause()}
+ else if(!caseMode&&films.includes(scene)&&(sceneDockPaused||step===0)&&!playing){begin(sceneDockPaused?left||D:D);sceneDockPaused=false}
+}
+$('#scene-dock-toggle').addEventListener('click',()=>setScenePeek(!world.classList.contains('scene-peek')));
+
+const walkStops=[
+ {key:null,area:'Operations &amp; infrastructure',x:50,y:86,size:.33},
+ {key:'restaurant',area:'Operations &amp; infrastructure',kicker:'01 · Operations engineering',title:'ShiftFlow',summary:'A scheduling and station-allocation workbench for complex staffing constraints.',tags:['Python','SciPy / HiGHS','JavaScript'],proof:'39 Python tests · 72 browser/Python comparisons',action:'Explore ShiftFlow',side:'left',x:41,y:80,size:.28},
+ {key:'server',area:'Operations &amp; infrastructure',kicker:'02 · Infrastructure reliability',title:'InfraWatch',summary:'Investigate real local failures using network probes, request logs and database evidence.',tags:['Python','SQLite','HTTP / TCP','Docker','CI'],proof:'3 measured incident drills · verified recovery',action:'Explore InfraWatch',side:'right',x:59,y:78,size:.25},
+ {key:'grocer',area:'University team projects',kicker:'03 · Collaborative application',title:'Haul-E',summary:'Meal planning and inventory operations with confirmed, validated AI suggestions.',tags:['React','TypeScript','Express','Gemini'],proof:'44 automated repository tests · 360 g to 860 g',action:'Explore Haul-E',side:'left',x:40,y:81,size:.28},
+ {key:'career',area:'University team projects',kicker:'04 · Collaborative application',title:'Interview Universe',summary:'A staged CV analysis and interview-preparation application.',tags:['Python','Streamlit','OpenRouter'],proof:'Five development stages · startup and workflow checks',action:'Explore Interview Universe',side:'right',x:60,y:78,size:.25},
+ {key:'analytics',area:'Academic research',kicker:'05 · Financial forecasting',title:'Grameenphone',summary:'A comparison of single-company and competitor-informed time-series forecasting.',tags:['Time-series analysis','Baseline comparison'],proof:'Analytical workflow design · three-person university team',action:'Read research case study',side:'left',x:41,y:81,size:.28},
+ {key:'property',area:'Academic research',kicker:'06 · Property analytics',title:'Tokyo property sale prices',summary:'A joint analysis of historical Tokyo property transactions and prediction benchmarks.',tags:['Data analysis','Regression','Evaluation'],proof:'20,027 historical sales · 17 source columns',action:'Read research case study',side:'right',x:59,y:78,size:.25},
+ {key:'skills',area:'Academic research',kicker:'07 · Technical competencies',title:'Skills and experience',summary:'Programming, applied analytics, networking, development workflows and operational coordination.',tags:['Python','Linux','Networking','Cloud','Docker / CI'],proof:'Academic skills, project technologies and ongoing learning',action:'View technical skills',side:'left',x:49,y:78,size:.24},
+ {key:'roots',route:'about',area:'My story',kicker:'08 · Riverside / Chapter 1',title:'From Bangladesh to Tokyo',summary:'I came to Japan after earning a full tuition scholarship. That opportunity made studying abroad possible and gave me a responsibility to make it count.',tags:['Bangladesh','100% tuition scholarship','School football captain'],proof:'A personal milestone: my family could support studying abroad only if I earned the scholarship. Leading a football team also taught me to listen and unite people.'},
+ {key:'university',route:'about',area:'My story',kicker:'09 · Riverside / Chapter 2',title:'Learning in Tokyo',summary:'I study Digital Business & Innovation at Tokyo International University, with expected graduation in August 2027. I enjoy exploring how software, networks and business processes connect.',tags:['TIU English Track','Networking','Cybersecurity','Applied statistics'],proof:'I have participated in university international festival activities and language exchange, gaining experience collaborating with people from different cultures.'},
+ {key:'leadership',route:'about',area:'My story',kicker:'10 · Riverside / Chapter 3',title:'Responsibility in practice',summary:'Starting as a new crew member in Tokyo, I progressed to Crew Trainer at McDonald’s. Coordinating peak shifts taught me how bottlenecks, priorities and communication affect an entire team.',tags:['Crew Trainer','Peak-shift coordination','Japanese workplace'],proof:'During busy shifts I coordinate station placement, training, operational priorities and stock shortages. My interest in ShiftFlow grew from seeing these issues firsthand.'},
+ {key:'future',route:'about',area:'My story',kicker:'11 · Riverside / Chapter 4',title:'Where I want to go',summary:'I want to connect reliable infrastructure and practical automation with day-to-day business needs. I hope to become someone colleagues can rely on, and help teams solve problems that matter.',tags:['Systems & automation','Continuous learning','Teamwork'],proof:'Bengali, English and everyday workplace Japanese. Outside work I enjoy football, exploring Tokyo, music and travel. My next step is developing practical infrastructure, cloud and systems engineering skills.'}
+
+];
+const LAST_STOP=walkStops.length-1;
+let loopBusy=false,loopTimer=0;
+let walkPx=0,walkUnit=480,walkIdx=-1,walkRaf=0,walkReady=false,walkActive=false,walkP=0;
+let visualWalkPx=0,lastWalkTick=0,walkGait=0,walkViewportW=0,walkViewportH=0,lastCameraPair='',lastFrame=-1;
+let lastScrollInput=0,visualBlend=0,blendPair=-1,blendSettling=false;
+const walkClamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const walkLerp=(a,b,t)=>a+(b-a)*t;
+const walkSmooth=t=>{t=walkClamp(t,0,1);return t*t*(3-2*t)};
+// The street art is independent of project interiors. Each destination has its own physical setting.
+const walkPlaces=[
+ {slug:'arrival',label:'Tokyo · Evening arrival',wide:'walk-street.webp',portrait:'walk-street-mobile.webp',x:50,mx:50},
+ {slug:'dining',label:'Restaurant alley · 飲食街',wide:'city-dining.webp',portrait:'city-dining-mobile.webp',x:50,mx:47},
+ {slug:'network',label:'Network & rail district · 通信街',wide:'city-network.webp',portrait:'city-network-mobile.webp',x:50,mx:43},
+ {slug:'market',label:'Neighborhood market · 商店街',wide:'cel-district.webp',portrait:'cel-district-mobile.webp',x:52,mx:50},
+ {slug:'career',label:'Career studio street · 学びの街',wide:'city-career.webp',portrait:'city-career-mobile.webp',x:50,mx:46},
+ {slug:'financial',label:'Telecommunications & research district · 研究街',wide:'city-financial.webp',portrait:'city-financial-mobile.webp',x:50,mx:57},
+ {slug:'property',label:'Residential neighborhood · 住宅街',wide:'city-property.webp',portrait:'city-property-mobile.webp',x:50,mx:45},
+ {slug:'electronics',label:'Electronics district · 電気街',wide:'city-electronics.webp',portrait:'city-electronics-mobile.webp',x:50,mx:56},
+ {slug:'river',label:'Riverside entrance · 川辺'},
+ {slug:'river-bridge',label:'Along the bridge · 橋'},
+ {slug:'river-park',label:'Riverside park · 公園'},
+ {slug:'river-end',label:'Night river · 川辺の夜'}
+];
+// Panoramic streets are laid end-to-end, with one fixed horizontal ground line.
+const panorama=$('.street-strip');
+let walkLayers=[],streetWidth=0,segmentWidth=0,previousPos=0,lastDirection=1;
+const projectWhy={
+ restaurant:'Why: peak-time crew assignments taught me that staffing constraints matter.',
+ server:'Why: availability alone cannot tell you why an application failed.',
+ grocer:'Why: stock updates need confirmation rather than trusting free-form AI output.',
+ career:'Why: candidates need practice linked to real role requirements and evidence.',
+ analytics:'Why: compare whether competitor information adds value to forecasting.',
+ property:'Why: establish a defensible baseline before interpreting predicted prices.',
+ skills:'Infrastructure, automation and workplace systems are my technical direction.',
+ roots:'My family and earning that opportunity are why I take education seriously.',
+ university:'I bring curiosity, a cross-cultural perspective and a practical approach to technical learning.',
+ leadership:'A shift is reliable when every person understands their role and nobody is left solving problems alone.',
+ future:'I want to grow into work that helps colleagues, my family and the communities I am part of.'
+};
+const proofFlows={
+ restaurant:['Crew + constraints','Optimize','Station plan'],
+ server:['Probe: 503','Trace: DB lock','Verified 200'],
+ grocer:['360 g stock','Confirm +500 g','860 g validated'],
+ career:['CV + role','Tailor & practice','Review feedback'],
+ analytics:['Price history','+ Competitor','Compare models'],
+ property:['20,027 sales','Median baseline','Evaluate'],
+ skills:['Network','Automate','Operate securely'],
+ roots:['Scholarship','Move to Japan','New life'],university:['Study','Collaborate','Learn'],leadership:['Observe','Coordinate','Support'],future:['Systems','Automation','Dependability']
+};
+function fillProof(el,key){
+ el.replaceChildren();el.dataset.proof=key;(proofFlows[key]||[]).forEach((label,i)=>{if(i){const arrow=document.createElement('i');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';el.append(arrow)}const node=document.createElement('span');node.textContent=label;el.append(node)});
+}
+// The world moves against independent pedestrian and vehicle velocities. Every
+// actor enters and exits past the viewport boundary, without fading in place.
+const cast=[];
+const outfits=['commuter-a-cycle.webp','commuter-b-cycle.webp','commuter-c-cycle.webp','commuter-d-cycle.webp','commuter-e-cycle.webp'];
+let cityCamera=0,lastCityCamera=0,cityRaf=0,cityLast=0,cityW=0,cityH=0;
+function buildCity(){
+ const p=$('#city-passers'),road=$('#road-traffic');
+ for(let i=0;i<6;i++){const el=document.createElement('i');el.className='city-npc';p.append(el);cast.push({el,kind:'person',i,dir:i%2?1:-1,outfit:i%outfits.length,baseSpeed:.063+(i%3)*.014,x:0,lane:i%2});}
+ for(let i=0;i<2;i++){const el=document.createElement('i');el.className='city-npc cat';p.append(el);cast.push({el,kind:'cat',i,dir:i?1:-1,baseSpeed:.085,x:0,lane:i});}
+ const vehicles=[{file:'taxi-v11.webp',ratio:2.34,type:'car',dir:1,baseSpeed:.26,lane:1},{file:'kei-v11.webp',ratio:1.66,type:'car',dir:-1,baseSpeed:.22,lane:0},{file:'cycle-v11.webp',ratio:1.02,type:'bicycle',dir:1,baseSpeed:.13,lane:0}];
+ vehicles.forEach((v,i)=>{const el=document.createElement('i');el.className='city-vehicle '+v.type;road.append(el);cast.push({el,kind:'vehicle',i,x:0,...v})});
+}
+function prepCast(w,h){
+ if(!w||!h)return;
+ const oldW=cityW;cityW=w;cityH=h;
+ cast.forEach((a,i)=>{
+  const e=a.el,small=w<=800;
+  if(oldW)a.x=a.x/oldW*w;
+  else if(a.kind==='person')a.x=(a.i/5)*w+((a.i%2)?120:-100);
+  else if(a.kind==='cat')a.x=a.i?w+80:w*.2;
+  else a.x=a.i===0?-w*.32:a.i===1?w*1.4:w*.78;
+  if(a.kind==='person'){
+   e.style.setProperty('--npc-h',walkClamp(h*(small?.184:.209)*(1-(a.i%3)*.045),72,178)+'px');
+   e.style.setProperty('--screen-y',(h*(.713-a.lane*.009))+'px');
+   e.style.setProperty('--npc-image','url('+outfits[a.outfit]+')');
+   e.style.setProperty('--npc-light',String(.74+(a.i%3)*.055));
+   e.style.setProperty('--cadence',(1.02-(a.i%3)*.08)+'s');
+   e.hidden=small&&a.i>=4;
+  }else if(a.kind==='cat'){
+   e.style.setProperty('--npc-image','url(cat-cycle.webp)');e.style.setProperty('--npc-h',walkClamp(h*.048,27,44)+'px');e.style.setProperty('--screen-y',(h*.716)+'px');e.style.setProperty('--cadence','.70s');e.hidden=small&&a.i===1;
+  }else{
+   e.style.setProperty('--vehicle-image','url('+a.file+')');e.style.setProperty('--vehicle-ratio',String(a.ratio));
+   e.style.setProperty('--vehicle-h',walkClamp(h*(a.type==='bicycle'?.196:.162),62,a.type==='bicycle'?185:151)+'px');
+   e.style.setProperty('--screen-y',(h*(a.type==='bicycle'?.818:a.lane?.935:.858))+'px');
+  }
+  e.style.setProperty('--direction',String(a.dir));e.style.setProperty('--screen-x',a.x.toFixed(1)+'px');
+ });
+ lastCityCamera=cityCamera;
+}
+function cityTick(now){
+ cityRaf=0;const sc=$('#walk-scroller');
+ if(sc.hidden||!walkActive||document.hidden){cityLast=0;return}
+ if(!sc.inert&&!reduce){
+  const dt=cityLast?Math.min(40,now-cityLast)/1000:0;const dx=cityCamera-lastCityCamera;
+  for(const a of cast){if(a.el.hidden)continue;
+   a.x+=a.dir*a.baseSpeed*cityH*dt-dx;
+   // Off-screen margins keep complete sprites out of view before recycling.
+   const margin=a.kind==='vehicle'?Math.max(200,cityH*.28):125;
+   const span=cityW+margin*2+(a.kind==='vehicle'?cityW*.9:0);
+   let wrapped=false;
+   while(a.x < -margin){a.x+=span;wrapped=true}
+   while(a.x > span-margin){a.x-=span;wrapped=true}
+   if(wrapped&&a.kind==='person'){a.outfit=(a.outfit+2+a.i%2)%outfits.length;a.el.style.setProperty('--npc-image','url('+outfits[a.outfit]+')')}
+   a.el.style.setProperty('--screen-x',a.x.toFixed(1)+'px');
+  }
+ }
+ lastCityCamera=cityCamera;cityLast=now;
+ if(!reduce)cityRaf=requestAnimationFrame(cityTick);
+}
+function runCity(){if(!cityRaf&&!document.hidden&&walkActive&&!reduce){cityLast=0;lastCityCamera=cityCamera;cityRaf=requestAnimationFrame(cityTick)}}
+function pauseCity(){if(cityRaf)cancelAnimationFrame(cityRaf);cityRaf=0;cityLast=0}
+function warmWalkArt(){/* all three connected plates are present in the same DOM */}
+function cancelWalkFrame(){if(walkRaf)cancelAnimationFrame(walkRaf);walkRaf=0;lastWalkTick=0}
+function sizeWalk(){
+ const sc=$('#walk-scroller');if(!sc||sc.hidden)return;
+ const nextWidth=sc.clientWidth,nextHeight=sc.clientHeight;
+ if(!nextWidth||!nextHeight)return;
+ const old=walkUnit,prev=walkActive?sc.scrollTop/old:walkPx/old;
+ walkViewportW=nextWidth;walkViewportH=nextHeight;
+ walkUnit=Math.max(920,Math.min(1500,Math.round(walkViewportH*1.60)));
+ // Each of nine locations occupies one equal section of the connected panorama.
+ segmentWidth=Math.max(walkViewportH*.83,walkViewportW*.61);streetWidth=segmentWidth*walkStops.length;panorama.style.setProperty('--panorama-width',streetWidth+'px');
+ $('#walk-track').style.setProperty('--walk-distance',(walkUnit*(LAST_STOP+1))+'px');
+ const snap=$('#walk-snaps');snap.replaceChildren();
+ walkStops.forEach((_,i)=>{const el=document.createElement('div');el.className='walk-snap';el.style.top=(i*walkUnit)+'px';snap.append(el)});
+ sc.scrollTop=walkClamp(prev,0,LAST_STOP)*walkUnit;walkPx=sc.scrollTop;visualWalkPx=walkPx;
+ warmWalkArt(walkPx/walkUnit);paintWalk(true);prepCast(walkViewportW,walkViewportH);
+}
+function requestWalkFrame(){
+ if(walkRaf||!walkActive||$('#walk-scroller').hidden)return;
+ walkRaf=requestAnimationFrame(walkTick);
+}
+function walkTick(now){
+ walkRaf=0;const sc=$('#walk-scroller');if(!walkActive||sc.hidden){lastWalkTick=0;return}
+ // Smooth only presentation. Native touch, trackpad, mouse wheel, and keyboard scroll remain in control.
+ const dt=lastWalkTick?Math.min(50,now-lastWalkTick):16.7;lastWalkTick=now;
+ walkPx=sc.scrollTop;const diff=walkPx-visualWalkPx;
+ const before=visualWalkPx;
+ if(reduce||Math.abs(diff)<.28)visualWalkPx=walkPx;
+ else visualWalkPx+=diff*(1-Math.exp(-dt/76));
+ const travelled=visualWalkPx-before;
+ // Spatial gait keeps the same eight-frame cel sprite, with a cap preventing skipped poses on fast mouse wheels.
+ if(!reduce&&Math.abs(travelled)>.08){lastDirection=travelled>0?1:-1;walkGait+=Math.min(dt/60,Math.abs(travelled)*segmentWidth/walkUnit/11);}
+ const idle=(now-lastScrollInput>160&&Math.abs(walkPx-visualWalkPx)<=1.0);
+ paintWalk(false,dt,idle);
+ if(Math.abs(walkPx-visualWalkPx)>.28||!idle||blendSettling)requestWalkFrame();
+ else {visualWalkPx=walkPx;lastWalkTick=0;paintWalk(true,dt,true)}
+}
+function paintWalk(immediate=false,dt=16.7,idle=true){
+ const sc=$('#walk-scroller');if(!sc||sc.hidden)return;
+ const rawPosition=visualWalkPx/walkUnit;const pos=walkClamp(rawPosition,0,LAST_STOP);walkP=pos;
+ if(!loopBusy){const alpha=walkSmooth((rawPosition-LAST_STOP-.06)/.78);$('#loop-curtain').style.setProperty('--loop-alpha',String(alpha));if(rawPosition>=LAST_STOP+.86&&!sc.inert)wrapWalk();}
+ const idx=walkClamp(Math.round(pos),0,LAST_STOP),st=walkStops[idx],stage=$('#walk-stage'),isMobile=walkViewportW<=800;
+ const actorWorld=(pos+.5)*segmentWidth;
+ const screenAnchor=walkViewportW*(isMobile?.54:.60);
+ const camera=walkClamp(actorWorld-screenAnchor,0,Math.max(0,streetWidth-walkViewportW));
+ panorama.style.setProperty('--camera-x',(-camera).toFixed(2)+'px');cityCamera=camera;
+ const figure=$('#walk-figure');
+ const frame=reduce||idle?0:Math.floor(walkGait)%8;figure.classList.toggle('standing',idle||reduce);
+ if(frame!==lastFrame){lastFrame=frame;figure.style.setProperty('--walker-frame',(frame/7*100).toFixed(3)+'%');figure.dataset.frame=String(frame)}
+ figure.style.setProperty('--walker-x',((actorWorld-camera)/walkViewportW*100).toFixed(2)+'%');
+ figure.style.setProperty('--walker-h',Math.round(walkClamp(walkViewportH*(isMobile?.225:.242),114,228))+'px');
+ figure.style.setProperty('--facing',String(lastDirection));
+ figure.style.setProperty('--gait-bob',idle||reduce?'0px':(-Math.abs(Math.sin(walkGait*Math.PI/4))*1.1).toFixed(2)+'px');
+ $('#walk-progress-fill').style.width=(pos/LAST_STOP*100).toFixed(2)+'%';
+ $('#walk-progress').setAttribute('aria-valuenow',pos.toFixed(2));
+ if(idx!==walkIdx){
+  walkIdx=idx;sc.dataset.stop=String(idx);stage.dataset.stop=String(idx);stage.dataset.place=walkPlaces[idx].slug;
+  $('#walk-count').textContent=idx===0?'Departure':(idx===LAST_STOP?'Riverside · Full circle':'Location '+idx+' of '+LAST_STOP);
+  $('#walk-instruction').textContent=idx===LAST_STOP?'Keep walking to begin again':'Scroll / swipe to walk';
+  $('#walk-prev').hidden=idx===0;$('#walk-next').innerHTML=idx===LAST_STOP?'Walk on →':'Next <span aria-hidden="true">→</span>';
+  $('#walk-location').textContent=walkPlaces[idx].label;
+  $('#walk-intro').hidden=idx!==0;
+  const card=$('#walk-discovery');card.hidden=idx===0;$('#walk-preview').open=false;$('.walk-content').scrollTop=0;
+  if(idx>0){
+   card.dataset.side='left';card.dataset.key=st.key;card.dataset.biography=String(!!st.route);$('#walk-preview-label').textContent=st.route?'More of my story':'Evidence & contribution';
+   $('#walk-kind').textContent=st.kicker;$('#walk-title').textContent=st.title;$('#walk-summary').textContent=st.summary;$('#walk-why').textContent=projectWhy[st.key];$('#walk-proof').textContent=st.proof;
+   const tags=$('#walk-stack');tags.replaceChildren();st.tags.forEach(t=>{const chip=document.createElement('span');chip.textContent=t;tags.append(chip)});
+   fillProof($('#walk-mini'),st.key);
+   $('#walk-visit').textContent=st.route?'Read full profile ↗':st.key==='skills'?'Technical skills ↗':'Project details ↗';$('#walk-visit').dataset.open=st.route||st.key;
+   card.classList.remove('arrived');requestAnimationFrame(()=>card.classList.add('arrived'));
+  }
+ }
+ const dist=Math.abs(pos-idx);const opacity=reduce||idle?1:Math.max(.16,1-Math.max(0,dist-.20)*2.7);
+ $('#walk-discovery').style.setProperty('--card-alpha',String(opacity));
+ $('#walk-discovery').style.setProperty('--card-rise',reduce?'0px':(dist*8).toFixed(1)+'px');
+ $('#walk-intro').style.opacity=idx===0?String(Math.max(.1,1-pos*1.8)):'0';
+ const tanuki=$('#tanuki');tanuki.tabIndex=(pos>2.4&&pos<3.5)?0:-1;
+ previousPos=pos;
+}
+function wrapWalk(){
+ const sc=$('#walk-scroller');if(loopBusy||sc.hidden)return;
+ loopBusy=true;stopTour();const curtain=$('#loop-curtain');curtain.classList.add('looping');curtain.style.setProperty('--loop-alpha','1');
+ function returnHome(){
+  sc.scrollTop=0;visualWalkPx=0;walkPx=0;walkIdx=-1;lastDirection=1;walkGait=0;lastScrollInput=0;
+  paintWalk(true,16.7,true);prepCast(walkViewportW,walkViewportH);curtain.style.setProperty('--loop-alpha','0');
+  if(reduce){loopBusy=false;curtain.classList.remove('looping');return}
+  loopTimer=setTimeout(()=>{loopBusy=false;curtain.classList.remove('looping');loopTimer=0},740);
+ }
+ if(reduce)returnHome();else loopTimer=setTimeout(returnHome,570)
+}
+function idxIsRiver(){return walkIdx>=8}
+let tourOn=false,tourTimer=0,moveRaf=0,moveSerial=0,guideTarget=null;
+function cancelMove(){moveSerial++;if(moveRaf)cancelAnimationFrame(moveRaf);moveRaf=0;guideTarget=null}
+function stopTour(cancel=true){
+ tourOn=false;clearTimeout(tourTimer);tourTimer=0;
+ if(cancel)cancelMove();
+ const button=$('#walk-tour');if(button){button.textContent='▶ Tour';button.setAttribute('aria-pressed','false')}const auto=$('#walk-auto-start');if(auto){auto.textContent='▶ Guided tour';auto.setAttribute('aria-pressed','false')}
+}
+function scrollWalkTo(i,animate=true,done=null){
+ const sc=$('#walk-scroller');cancelMove();i=walkClamp(i,0,LAST_STOP);
+ const start=sc.scrollTop,target=i*walkUnit;
+ if(reduce||!animate||Math.abs(target-start)<1){sc.scrollTop=target;if(done)done();return}
+ const serial=moveSerial,started=performance.now(),duration=tourOn?4200:1800;guideTarget=i;
+ function move(now){
+  if(serial!==moveSerial||sc.hidden)return;
+  const t=walkClamp((now-started)/duration,0,1);
+  // Smooth accelerate/decelerate, no browser snap or second scroll animation.
+  sc.scrollTop=walkLerp(start,target,walkSmooth(t));
+  if(t<1)moveRaf=requestAnimationFrame(move);
+  else{moveRaf=0;guideTarget=null;if(done)done()}
+ }
+ moveRaf=requestAnimationFrame(move);
+}
+function tourNext(){
+ if(!tourOn||$('#walk-scroller').hidden||document.hidden){stopTour();return}
+ const next=Math.min(LAST_STOP,Math.max(1,Math.round($('#walk-scroller').scrollTop/walkUnit)+1));
+ scrollWalkTo(next,true,()=>{if(!tourOn)return;if(next===LAST_STOP){tourTimer=setTimeout(()=>{if(tourOn)wrapWalk()},9000);return}tourTimer=setTimeout(tourNext,idxIsRiver()?5500:4200)})
+}
+function startTour(){
+ if(tourOn){stopTour();return}
+ if(reduce){if(walkIdx===LAST_STOP)wrapWalk();else scrollWalkTo(walkIdx+1,false);return}
+ $('#walk-preview').open=false;cancelMove();tourOn=true;$('#walk-tour').textContent='Ⅱ Pause';$('#walk-tour').setAttribute('aria-pressed','true');$('#walk-auto-start').textContent='Ⅱ Pause tour';$('#walk-auto-start').setAttribute('aria-pressed','true');
+ if(walkIdx===LAST_STOP){wrapWalk();return}
+ tourNext()
+}
+
+function showWalk(target=null){
+ const sc=$('#walk-scroller');let wasHidden=sc.hidden;sc.hidden=false;sc.inert=false;world.hidden=true;walkActive=false;cancelWalkFrame();
+ if(target!==null)walkPx=target*walkUnit;
+ if(wasHidden){sizeWalk();sc.scrollTop=walkClamp(walkPx,0,walkUnit*LAST_STOP)}
+ visualWalkPx=sc.scrollTop;walkPx=sc.scrollTop;walkActive=true;walkIdx=-1;lastFrame=-1;lastCameraPair='';blendPair=-1;lastScrollInput=0;warmWalkArt(walkPx/walkUnit);paintWalk(true);runCity();if(document.documentElement.hasAttribute('data-walk-keyboard'))sc.focus({preventScroll:true});
+}
+function hideWalk(){
+ stopTour();clearTimeout(loopTimer);loopBusy=false;$('#loop-curtain').classList.remove('looping');$('#loop-curtain').style.setProperty('--loop-alpha','0');const sc=$('#walk-scroller');if(!sc.hidden)walkPx=Math.min(sc.scrollTop,LAST_STOP*walkUnit);
+ sc.hidden=true;sc.inert=false;world.hidden=false;walkActive=false;cancelWalkFrame();pauseCity();
+}
+function rememberWalkStop(k){
+ const sc=$('#walk-scroller');const i=walkStops.findIndex(x=>x.key===k);
+ // The native walk pause position is preserved. Deep-link/project-index visits return to their nearest scene.
+ if(i>0&&(sc.hidden||!$('#profile').hidden))walkPx=i*walkUnit;else if(k==='about'&&(sc.hidden||!$('#profile').hidden))walkPx=8*walkUnit;
+}
+function goWalkStop(i,hash='street',doHash=true){
+ clearTravel();stop();hideViews();$('#profile').hidden=true;$('#journey').hidden=true;scene='street';$('#back').hidden=true;$('#back').textContent='Back to walk';if(doHash)hashFor(hash);showWalk(i);
+}
+function initWalk(){
+ if(walkReady)return;walkReady=true;
+ const sc=$('#walk-scroller');const stage=$('#walk-stage');buildCity();
+ const demoKeys=['restaurant','server','grocer','career','analytics','property'];
+ const demoVisuals=['cel-restaurant.webp','cel-server.webp','cel-grocer.webp','cel-career.webp','telecom-lab.webp','property-lab.webp'];
+ $$('#profile .index-card').forEach((card,i)=>{const visual=document.createElement('button');visual.className='demo-visual';visual.dataset.open=demoKeys[i];visual.setAttribute('aria-label','Open '+card.querySelector('h2').textContent+' demonstration');visual.style.backgroundImage='url('+demoVisuals[i]+')';const label=document.createElement('span');label.textContent=i<4?'▶ Open demonstration':'↗ Research walkthrough';visual.append(label);card.prepend(visual);const proof=document.createElement('div');proof.className='mini-proof';proof.setAttribute('aria-label','Project workflow illustration');fillProof(proof,demoKeys[i]);card.querySelector('.case-links')?.before(proof)});
+ $('#tanuki').addEventListener('click',e=>{e.stopPropagation();const note=$('#egg-note');note.hidden=false;clearTimeout(note._timer);note._timer=setTimeout(()=>note.hidden=true,3800)});
+ stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}},{passive:true});
+ $('#walk-ticks')?.remove();for(let i=1;i<LAST_STOP;i++){let t=document.createElement('i');t.style.left=(i/LAST_STOP*100)+'%';$('.walk-ticks').append(t)}
+ sc.addEventListener('scroll',()=>{walkPx=sc.scrollTop;lastScrollInput=performance.now();requestWalkFrame()},{passive:true});
+ // Browser-toolbar changes may resize the scrollport without a window resize event.
+ let resizeRaf=0;
+ const onResize=()=>{
+  if(sc.hidden||resizeRaf)return;
+  resizeRaf=requestAnimationFrame(()=>{
+   resizeRaf=0;
+   if(!sc.hidden&&(sc.clientWidth!==walkViewportW||sc.clientHeight!==walkViewportH)){
+    const target=guideTarget;cancelMove();cancelWalkFrame();sizeWalk();if(target!==null&&tourOn){scrollWalkTo(target,true,()=>{if(tourOn&&target<LAST_STOP)tourTimer=setTimeout(tourNext,idxIsRiver()?5500:4200);else stopTour(false)})}
+   }
+  });
+ };
+ if('ResizeObserver' in window)new ResizeObserver(onResize).observe(sc);
+ addEventListener('resize',onResize,{passive:true});
+ window.visualViewport?.addEventListener('resize',onResize,{passive:true});
+ addEventListener('pageshow',onResize,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTour();pauseCity()}else{onResize();runCity()}});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Tab'||['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)){
+   document.documentElement.setAttribute('data-walk-keyboard','');
+   if(!sc.hidden&&!sc.inert&&document.activeElement===document.body&&e.key!=='Tab')sc.focus({preventScroll:true});
+  }
+ });
+ document.addEventListener('pointerdown',()=>document.documentElement.removeAttribute('data-walk-keyboard'),{passive:true});
+ $('#walk-begin').addEventListener('click',()=>{stopTour();scrollWalkTo(1)});
+ $('#walk-next').addEventListener('click',()=>{stopTour();if(walkIdx===LAST_STOP)wrapWalk();else scrollWalkTo(walkIdx+1,true)});
+ $('#walk-prev').addEventListener('click',()=>{stopTour();scrollWalkTo(walkIdx-1)});
+ $('#walk-auto-start').addEventListener('click',startTour);$('#walk-tour').addEventListener('click',startTour);
+ $('#walk-preview').addEventListener('toggle',()=>{if($('#walk-preview').open)stopTour()});
+ sc.addEventListener('wheel',()=>{if(tourOn||moveRaf)stopTour()},{passive:true});
+ sc.addEventListener('touchmove',()=>{if(tourOn||moveRaf)stopTour()},{passive:true});
+ sc.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape'].includes(e.key)&&(tourOn||moveRaf))stopTour()});
+ // No wheel/touch interception; native momentum continues, with proximity snapping only.
+ showWalk(0);warmWalkArt(0);
+}
+
+function routeFromHash(){let alias=decodeURIComponent(location.hash.slice(1)).toLowerCase(),isDetail=alias.endsWith('-details'),k=routes[isDetail?alias.slice(0,-8):alias]||'street';if(isDetail&&films.includes(k)){openCase(k,true);return}if(k==='profile'){profile(false);return}$('#profile').hidden=true;clearTravel();stop();if(k==='street'){street(false);return}if(k==='district'||k==='research'){goWalkStop(k==='district'?3:5,k,false);return}rememberWalkStop(k);hideViews();scene=k;world.classList.remove('travelling','go-restaurant','go-server','go-about','go-district','go-grocer','go-career','go-research','go-analytics','go-property','go-skills','go-library');swap(k);$('#journey').hidden=true;$('#'+k).hidden=false;$('#back').hidden=false;$('#back').textContent=backLabel(k);showSceneDock(k,false);if(films.includes(k)){render(0);begin(D)}if(alias==='learning')setTimeout(()=>$('#learning-focus').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}),100)}
+initWalk();addEventListener('popstate',routeFromHash);if(location.hash)routeFromHash();
