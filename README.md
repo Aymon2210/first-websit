@@ -59,3 +59,17 @@ ShiftFlow fixture, real recorded InfraWatch evidence, team project walkthroughs,
 and interactive comparison of academically reported research results. The
 property metrics and CV contributions reflect the original presentations and CV;
 the telecom comparison is not represented as an established performance win.
+
+### Tokyo street release (v15)
+The original illustrated street plates now depict familiar Tokyo chain storefronts
+(FamilyMart, Sukiya, docomo, LIFE, Doutor, a securities consultation office,
+Able and Dospara), with a fictionalized layout and no affiliation or endorsement.
+Additional localized glass-window events simulate passing shoppers, clerks,
+cashier activity, steam, device screens and reflections. The foreground has only
+two alternating, full-scale pedaling bicycle sprites; cars have been removed.
+Button-driven walking scales to the distance and apparent character height,
+while manual native scrolling remains available. The project rooms use
+independently animated, perspective-aligned scene art (including physical
+monitor illumination, steam, receipts, window lights and chart movement) and
+pause motion when not visible or reduced motion is requested. The closing
+message is a simple thank-you and personal copy focuses on playing football.

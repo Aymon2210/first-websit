@@ -1,0 +1,82 @@
+/* V15 ambient project art. The original backgrounds' animated crop/transform are inherited. */
+#world .bg{overflow:hidden}
+#world .bg .project-world-art{
+ position:absolute!important;display:block!important;width:auto;height:auto;max-width:none!important;max-height:none!important;
+ overflow:hidden!important;pointer-events:none!important;user-select:none;isolation:isolate;
+ font-family:ui-monospace,Consolas,Monaco,"Liberation Mono",monospace;
+ font-weight:520;line-height:1;z-index:0
+}
+#world .bg .project-world-art text{font-family:inherit;text-rendering:geometricPrecision;paint-order:stroke;stroke:none}
+#world .project-world-art .pw-screen{opacity:.92}
+#world .project-world-art .pw-ticket{transform-box:fill-box;transform-origin:center;animation:pw-ticket 8.8s ease-in-out infinite both;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-tick-line{transform-box:fill-box;transform-origin:0 50%;animation:pw-progress 5.2s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-meter{transform-box:fill-box;transform-origin:0 50%;animation:pw-progress 5s ease-in-out infinite}
+#world .project-world-art .pw-led{animation:pw-led 3.7s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-steam{transform-box:fill-box;transform-origin:50% 100%;animation:pw-steam 4.5s ease-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-bowl-steam{opacity:.45}
+#world .project-world-art .pw-warm-glow{animation:pw-warm-glow 8.1s ease-in-out infinite}
+#world .project-world-art .pw-light-breathe{animation:pw-light-breathe 6.8s ease-in-out infinite}
+#world .project-world-art .pw-packets{animation:pw-packets 4s linear infinite}
+#world .project-world-art .pw-wave{stroke-dasharray:100;stroke-dashoffset:0;animation:pw-trace 6.4s ease-in-out infinite}
+#world .project-world-art .pw-wave2{animation-delay:.9s}
+#world .project-world-art .pw-receipt-sheet{transform-box:fill-box;transform-origin:50% 0;animation:pw-receipt-sheet 10.6s ease-in-out infinite}
+#world .project-world-art .pw-receipt-step2{animation:pw-receipt-step2 10.6s linear infinite}
+#world .project-world-art .pw-receipt-step3{animation:pw-receipt-step3 10.6s linear infinite}
+#world .project-world-art .pw-produce-glow{animation:pw-produce 8s ease-in-out infinite}
+#world .project-world-art .pw-restock-highlight{animation:pw-produce 8s ease-in-out infinite}
+#world .project-world-art .pw-stage-line{transform-box:fill-box;transform-origin:0 50%;animation:pw-progress 5.9s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-doc-line{transform-box:fill-box;transform-origin:0 50%;animation:pw-document 6.8s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-cursor{animation:pw-cursor 1.5s steps(1,end) infinite}
+#world .project-world-art .pw-paper-mark{stroke-dasharray:100;animation:pw-trace 7.2s linear infinite}
+#world .project-world-art .pw-pencil-light{animation:pw-light-breathe 6.1s ease-in-out infinite}
+#world .project-world-art .pw-chart-cursor{animation:pw-chart-scan 5.5s ease-in-out infinite}
+#world .project-world-art .pw-study-highlight{animation:pw-produce 7.1s ease-in-out infinite}
+#world .project-world-art .pw-projection{animation:pw-projection 9.5s ease-in-out infinite}
+#world .project-world-art .pw-map-trace{stroke-dasharray:100;animation:pw-trace 8.1s ease-in-out infinite}
+#world .project-world-art .pw-split-grow{transform-box:fill-box;transform-origin:0 50%;animation:pw-split 8.6s ease-in-out infinite}
+#world .project-world-art .pw-split-last{animation:pw-split-show 8.6s ease-in-out infinite}
+#world .project-world-art .pw-terminal-line{animation:pw-terminal 6.6s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-page-turn{transform-box:fill-box;transform-origin:0 100%;animation:pw-page-turn 10s ease-in-out infinite}
+#world .project-world-art .pw-study-lines{animation:pw-study-lines 10s ease-in-out infinite}
+#world .project-world-art .pw-ripple{transform-box:fill-box;transform-origin:center;animation:pw-ripple 4.8s ease-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-water-glimmer{transform-box:fill-box;transform-origin:center;animation:pw-glimmer 3.8s ease-in-out infinite;animation-delay:var(--pw-delay,0s)}
+#world .project-world-art .pw-bridge-pass{animation:pw-bridge-pass 13s linear infinite}
+@keyframes pw-ticket{0%,7%{opacity:.42;transform:translateY(3px)}20%,73%{opacity:1;transform:none}90%,100%{opacity:.42;transform:translateY(-1px)}}
+@keyframes pw-progress{0%,10%{transform:scaleX(.18);opacity:.65}67%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.18);opacity:.65}}
+@keyframes pw-led{0%,100%{opacity:.35}18%,40%{opacity:.96}61%,74%{opacity:.52}83%{opacity:.9}}
+@keyframes pw-steam{0%{opacity:.08;transform:translateY(10px) scale(.94)}30%{opacity:.54}78%{opacity:.28}100%{opacity:0;transform:translateY(-27px) scale(1.1)}}
+@keyframes pw-warm-glow{0%,100%{opacity:.36}45%{opacity:.8}63%{opacity:.6}}
+@keyframes pw-light-breathe{0%,100%{opacity:.18}55%{opacity:.65}}
+@keyframes pw-packets{to{stroke-dashoffset:-110}}
+@keyframes pw-trace{0%,6%{stroke-dashoffset:100;opacity:.4}49%,83%{stroke-dashoffset:0;opacity:.94}100%{stroke-dashoffset:0;opacity:.6}}
+@keyframes pw-receipt-sheet{0%,4%{transform:translateY(3px);opacity:.6}13%,91%{transform:none;opacity:1}100%{transform:translateY(-2px);opacity:.76}}
+@keyframes pw-receipt-step2{0%,24%{opacity:0}30%,100%{opacity:1}}
+@keyframes pw-receipt-step3{0%,48%{opacity:0}55%,100%{opacity:1}}
+@keyframes pw-produce{0%,100%{opacity:.08}40%,65%{opacity:.72}}
+@keyframes pw-document{0%,12%{transform:scaleX(.05);opacity:.7}58%,90%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.05);opacity:.7}}
+@keyframes pw-cursor{0%,62%{opacity:1}63%,100%{opacity:.13}}
+@keyframes pw-chart-scan{0%,100%{transform:translateX(0);opacity:.45}85%{transform:translateX(var(--pw-sweep,40px));opacity:.8}}
+@keyframes pw-projection{0%,100%{opacity:.83}53%{opacity:1}}
+@keyframes pw-split{0%,7%{transform:scaleX(.03)}53%,100%{transform:scaleX(1)}}
+@keyframes pw-split-show{0%,53%{opacity:.05}62%,100%{opacity:1}}
+@keyframes pw-terminal{0%,8%{opacity:.13}25%,90%{opacity:1}100%{opacity:.13}}
+@keyframes pw-page-turn{0%,58%,100%{opacity:0;transform:scaleX(.1) skewY(5deg)}66%{opacity:.72;transform:scaleX(.58) skewY(-12deg)}77%{opacity:.77;transform:scaleX(1) skewY(1deg)}84%{opacity:0;transform:scaleX(.98)}}
+@keyframes pw-study-lines{0%,60%,100%{opacity:.65}69%,78%{opacity:.08}85%{opacity:.65}}
+@keyframes pw-ripple{0%{opacity:.68;transform:scale(.15)}75%,100%{opacity:0;transform:scale(1.62)}}
+@keyframes pw-glimmer{0%,100%{opacity:.24;transform:scaleX(.6)}45%{opacity:.8;transform:scaleX(1.15)}}
+@keyframes pw-bridge-pass{0%{opacity:0;transform:translateX(-150px)}12%{opacity:.8}88%{opacity:.65}100%{opacity:0;transform:translateX(360px)}}
+/* Match active artwork to the visible interior on portrait phones. The content overlay retains its original crop. */
+@media(max-width:800px) and (orientation:portrait){
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="restaurant"]{background-position:85% center!important}
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="server"],
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="grocer"],
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="career"]{background-position:91% center!important}
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="analytics"],
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="property"],
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="skills"],
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="library"]{background-position:13% center!important}
+ body .world.scene-peek:not(.travelling) .bg[data-project-world="about"]{background-position:66% center!important}
+}
+/* Pause animations of inactive scene layers and when tab is not visible. */
+#world[hidden] .project-world-art *,#world.pw-page-paused .project-world-art *,#world .bg:not(.on) .project-world-art *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#world .project-world-art *{animation:none!important;transition:none!important}#world .project-world-art .pw-page-turn,#world .project-world-art .pw-steam,#world .project-world-art .pw-bridge-pass,#world .project-world-art .pw-ripple{opacity:0!important}}
