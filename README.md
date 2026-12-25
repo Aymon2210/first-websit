@@ -106,3 +106,9 @@ the available viewport, with the reactive displays aligned to the art.
 The archive and biography use gentle one-time entrance transitions and a
 scroll-linked chapter rail without overriding native scrolling. Reduced-motion
 preferences are honored.
+
+### Unobstructed walking controls (v19)
+The street has just a small initial tap-to-walk invitation that disappears
+on interaction. Automatic Start, Stop and Resume live below the scene in
+the walking footer, so nothing covers the street after the hint is dismissed.
+Manual scrolling and direct browsing remain available.

@@ -1,0 +1,59 @@
+/* v19 / the street is the artwork: only one small, temporary invitation.
+   Automatic walking controls are physically outside it, in the footer. */
+#walk-autoplay-v18{display:none!important}
+#walk-first-hint-v19{
+ position:absolute;z-index:14;top:calc(var(--header-height,60px) + 9px);left:clamp(9px,1.6vw,18px);
+ display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 20px);
+ pointer-events:auto;padding:7px 12px;min-height:38px;font-size:12px;font-weight:700;line-height:1.1;
+ color:#15222a;background:#f0d6a8;border:1px solid #efce9a;border-radius:6px;box-shadow:0 2px 7px #0c192459;
+ text-shadow:none;white-space:nowrap;cursor:pointer;
+}
+#walk-first-hint-v19[hidden]{display:none!important}
+#walk-first-hint-v19:focus-visible,#walk-autoplay-v19 button:focus-visible{outline:2px solid #ead0a0;outline-offset:2px}
+/* Preserve separate native scene and page scroll areas; this strip stays within
+   the existing one-screen walk section, not over or inside the street artwork. */
+#walk-autoplay-v19{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin:4px 0 0;padding-top:4px;border-top:1px solid #7f8e9161;min-height:40px;
+ color:#efe1c9;text-shadow:none;background:transparent;pointer-events:auto;
+}
+.walk-auto-info-v19{display:flex;min-width:0;align-items:baseline;gap:9px;flex:1;line-height:1.2}
+.walk-auto-info-v19 b{font-size:12px;font-weight:650;white-space:nowrap}
+.walk-auto-status-v19{font-size:11px;line-height:1.15;color:#b7c5c7;font-weight:400;min-width:0}
+.walk-auto-actions-v19{display:flex;flex-shrink:0;align-items:center;gap:5px}
+#walk-autoplay-v19 button{
+ border:1px solid #c2ad87;background:#edcf9b;border-radius:6px;
+ padding:6px 14px;min-height:36px;font-size:12px;font-weight:700;line-height:1.1;cursor:pointer;color:#10212d;
+ min-width:92px;white-space:nowrap;
+}
+#walk-autoplay-v19 button[hidden]{display:none!important}
+#walk-stop-auto-v19{color:#eed3b5!important;background:#273745!important;border-color:#acb3bd!important}
+#walk-autoplay-v19[data-state="walking"] .walk-auto-status-v19 {color:#f1d2a0}
+#walk-autoplay-v19[data-state="complete"] .walk-auto-actions-v19{display:none}
+#walk-tour,#walk-auto-start,#walk-begin{display:none!important}
+:root{--footer-height:132px}
+@media(max-width:850px){
+ :root{--footer-height:124px}
+ #walk-autoplay-v19{margin-top:3px;padding-top:4px;min-height:44px}
+ .walk-auto-info-v19{display:block}
+ .walk-auto-info-v19 b{font-size:11px;display:block}
+ .walk-auto-status-v19{font-size:10px;display:block;margin-top:2px}
+ #walk-autoplay-v19 button{min-height:44px;padding:6px 13px;min-width:87px;font-size:12px}
+ #walk-first-hint-v19{top:calc(var(--header-height,46px) + 6px);left:8px;padding:7px 10px;min-height:36px;font-size:11px}
+}
+@media(max-height:535px) and (max-width:850px){
+ #walk-stage:not(.notes-expanded):not(.cinema-only){--notes-height:105px}
+}
+/* Give the complete 44px touch target and its bottom padding room on
+   short phone viewports. Keep notes independently scrollable and expandable. */
+@media(max-width:850px){
+ :root{--footer-height:140px}
+ #walk-stage:not(.notes-expanded):not(.cinema-only){--notes-height:clamp(154px,23dvh,209px)}
+}
+@media(max-height:535px) and (max-width:850px){
+ #walk-stage:not(.notes-expanded):not(.cinema-only){--notes-height:105px}
+}
+@media(min-width:851px){
+ :root{--footer-height:150px}
+ #walk-autoplay-v19 button{min-height:40px}
+}
