@@ -1,0 +1,71 @@
+/* Independent journey: the outer page has one normal viewport-sized walk section.
+   Only the scenery itself has native inner scrolling. */
+#walk-track, #walk-track.journey-enabled {
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  --walk-distance:0px!important;
+  overflow:visible;
+}
+#walk-stage {
+  position:relative!important; top:auto!important; inset:auto!important;
+  height:100%!important; min-height:0!important; max-height:none!important;
+  pointer-events:auto;
+}
+#walk-snaps { display:none!important; }
+#street-view {
+  pointer-events:auto!important; overflow-x:hidden!important; overflow-y:auto!important;
+  overscroll-behavior-y:auto!important; touch-action:pan-y;
+  scroll-snap-type:none; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; overflow-anchor:none;
+}
+#street-view::-webkit-scrollbar {display:none}
+#street-view:focus-visible {outline:2px solid #e9d3a6;outline-offset:-3px}
+#street-artwork {
+  position:sticky;top:0;width:100%;height:100%;overflow:hidden;isolation:isolate;
+}
+#scene-scroll-distance {display:block;height:0;width:1px;pointer-events:none}
+#walk-panel, #walk-panel .walk-content, #walk-panel .walk-intro, #walk-panel .walk-discovery, #walk-footer, .walk-footer {
+  overscroll-behavior-y:auto!important;
+}
+#loop-curtain {
+  visibility:hidden!important;opacity:0!important;
+  display:flex!important;align-items:flex-start;justify-content:center;
+  background:none!important;backdrop-filter:none!important;
+  transition:opacity .45s ease;pointer-events:none!important;
+}
+#loop-curtain.walk-complete {visibility:visible!important;opacity:1!important}
+#loop-curtain .closing-words {
+  background:linear-gradient(180deg,rgba(12,22,33,.91),rgba(12,22,33,.76));
+  border:1px solid #d8c7a45c;border-radius:12px;width:min(90%,560px);
+  padding:16px 19px;margin:clamp(12px,6vh,45px) auto 0;box-shadow:0 12px 28px #090e1766;
+}
+#loop-curtain .closing-words small {margin:0 0 6px;font-size:10px}
+#loop-curtain .closing-words span {font-size:clamp(20px,3.6vw,37px);line-height:1.18}
+#loop-curtain .closing-words p {margin:7px auto 4px;font-size:clamp(12px,1.3vw,15px)}
+#loop-curtain .closing-words b {font-size:10px}
+#walk-track #walk-exit:not([hidden]) {display:inline-flex!important;white-space:nowrap}
+#walk-top {
+  padding:3px 8px;background:#253645;border:1px solid #bda9837a;border-radius:6px;
+  color:#e8d6b4;white-space:nowrap;font-size:11px;line-height:1;min-height:26px;
+}
+.walk-location #walk-location {flex:1;min-width:0;}
+.walk-location #walk-count {white-space:nowrap;flex-shrink:0}
+.walk-location #walk-top {flex-shrink:0}
+#walk-location,#walk-count {max-width:none!important}
+#walk-prev:not([hidden]) {display:inline-flex!important}
+#walk-instruction {display:block!important;flex:1;min-width:0}
+@media (max-width:850px) {
+  .walk-location{gap:6px;margin-bottom:2px!important}
+  .walk-location #walk-count{font-size:9px}
+  #walk-top{min-height:23px;font-size:10px;padding:3px 6px}
+  #walk-instruction {display:none!important}
+  #loop-curtain .closing-words {margin-top:12px;padding:12px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #loop-curtain {transition:none}
+}
+/* Give the mobile footer breathing room even when browser chrome resizes.
+   Explicit walk controls can center the section, but ordinary page scroll
+   remains completely independent of route progress. */
+@media(max-width:850px){:root{--footer-height:80px}.walk-footer{padding:5px 9px 9px}.walk-footer .walk-controls{margin-top:4px}}

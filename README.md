@@ -1,17 +1,17 @@
 # Aymon Tousif — Portfolio
 
-[Live portfolio](https://aymon2210.github.io/first-websit/) · [Project directory](https://aymon2210.github.io/first-websit/#projects) · [Career profile / printable CV](https://aymon2210.github.io/first-websit/recruiter.html) · [日本語](https://aymon2210.github.io/first-websit/recruiter.html?lang=ja)
+[Live portfolio](https://aymon2210.github.io/first-website/) · [Project directory](https://aymon2210.github.io/first-website/#projects) · [Career profile / printable CV](https://aymon2210.github.io/first-website/recruiter.html) · [日本語](https://aymon2210.github.io/first-website/recruiter.html?lang=ja)
 
 An illustrated, continuous side-scrolling Tokyo street, with four connected panoramic backgrounds with a single Tokyo Tower landmark and an eight-frame walking character. Native scroll or swipe moves the camera and character through twelve connected locations; an optional guided tour is available. Visitors encounter project overviews, motivation, technologies and animated workflows as they pass the relevant storefronts. A centralized demo directory includes four application demos and two research walkthroughs, with direct shortcuts to the main projects. The route continues along four riverside biography chapters, followed by an optional gentle blur transition back into the opening street. The career profile is available in English and Japanese, including a browser print/PDF layout.
 
 ## Projects
 
-- [ShiftFlow](https://github.com/Aymon2210/shiftflow): workforce scheduling and constraint optimization. [Live demo](https://aymon2210.github.io/shiftflow/) · [Case study](https://aymon2210.github.io/first-websit/#shiftflow-details).
-- [InfraWatch](https://github.com/Aymon2210/infra-watch): investigation of real, isolated local failures. [Measured evidence workbench](https://aymon2210.github.io/infra-watch/) · [Case study](https://aymon2210.github.io/first-websit/#infrawatch-details).
-- [Haul-E](https://github.com/SaraFahmida/haul-e): collaborative inventory validation and meal planning prototype. [Case study](https://aymon2210.github.io/first-websit/#haule-details).
-- [Interview Universe](https://github.com/SaraFahmida/interview-universe): collaborative CV-analysis and interview preparation application. [Case study](https://aymon2210.github.io/first-websit/#interview-details).
-- [Grameenphone forecasting](https://aymon2210.github.io/first-websit/#telecom-forecasting): academic comparison of single-company and competitor-informed forecasting.
-- [Tokyo property prices](https://aymon2210.github.io/first-websit/#tokyo-property): joint academic research using historical transactions and a baseline.
+- [ShiftFlow](https://github.com/Aymon2210/shiftflow): workforce scheduling and constraint optimization. [Live demo](https://aymon2210.github.io/shiftflow/) · [Case study](https://aymon2210.github.io/first-website/#shiftflow-details).
+- [InfraWatch](https://github.com/Aymon2210/infra-watch): investigation of real, isolated local failures. [Measured evidence workbench](https://aymon2210.github.io/infra-watch/) · [Case study](https://aymon2210.github.io/first-website/#infrawatch-details).
+- [Haul-E](https://github.com/SaraFahmida/haul-e): collaborative inventory validation and meal planning prototype. [Case study](https://aymon2210.github.io/first-website/#haule-details).
+- [Interview Universe](https://github.com/SaraFahmida/interview-universe): collaborative CV-analysis and interview preparation application. [Case study](https://aymon2210.github.io/first-website/#interview-details).
+- [Multivariate Time-Series Forecasting](https://aymon2210.github.io/first-website/#telecom-forecasting): academic comparison of univariate ARIMA and multivariate VAR.
+- [Tokyo Residential Property Price Modeling](https://aymon2210.github.io/first-website/#tokyo-property): joint modeling study using 100,132 historical transactions and four regression approaches.
 
 The project pages distinguish personal learning prototypes, collaborative work, verified evidence and limitations. InfraWatch presents actual recorded synthetic local request measurements and correlated traces from three controlled drills. The portfolio itself runs no live endpoint probing, optimization or external AI requests.
 
@@ -73,3 +73,17 @@ independently animated, perspective-aligned scene art (including physical
 monitor illumination, steam, receipts, window lights and chart movement) and
 pause motion when not visible or reduced motion is requested. The closing
 message is a simple thank-you and personal copy focuses on playing football.
+
+### Independent journey release (v16)
+A dedicated native street scrollport is now independent from the portfolio's
+ordinary vertical page scrolling. Wheel/swipe on the artwork controls travel;
+the surrounding page, notes, footer, and header navigation remain accessible.
+The end-of-walk message stays in the riverside scene, and only explicit replay
+resets the inner route. Home/End and Top/Projects are always available.
+The live street uses original fictional store signs rather than real brand
+logos. Semi-transparent indoor pedestrians and the mirrored protagonist
+reflection have been removed to avoid ghosting; practical lights, steam and
+the scene-specific activity remain. Animated original commuter train and four
+cat coats are included. All six project rooms use new modern anime art and
+custom registered animated displays. Biography and both CV languages clarify
+the confirmed bilingual crew-training experience.
