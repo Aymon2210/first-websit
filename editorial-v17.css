@@ -1,0 +1,62 @@
+/* v17 portfolio-first editorial treatment, separate from the illustration and demos */
+.welcome{min-height:calc(100dvh - var(--header-height,60px));padding-top:clamp(34px,5vw,70px)}
+.welcome-grid{grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:clamp(36px,6vw,96px);align-items:center}
+.welcome-copy h1{font-size:clamp(68px,8vw,120px);line-height:.93;max-width:none}
+.welcome-copy .welcome-bio{max-width:620px}
+.v17-featured{max-width:none;padding:0 0 0 28px;border-left:1px solid #a3bbbf55;align-self:center}
+.featured-eyebrow{display:flex;align-items:center;gap:11px;color:#abc9c7;font-size:11px;letter-spacing:.15em;font-weight:650}
+.feature-count{margin-left:auto;color:#748f97;font:12px monospace}
+.v17-featured h2{font:400 clamp(33px,3.7vw,55px)/1.06 Georgia,serif;letter-spacing:-.037em;color:#ead7b5;margin:18px 0 20px}
+.featured-project{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;text-align:left;margin:0 0 12px;padding:16px 17px;min-height:108px;border:1px solid #9eb9b74c;background:linear-gradient(112deg,#223c45 0,#132633 65%);border-radius:4px;color:#f2e7d1;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.featured-project:hover,.featured-project:focus-visible{transform:translateY(-2px);border-color:#e1c99c;background:linear-gradient(112deg,#2a4953,#1c3340)}
+.feature-server{background:linear-gradient(112deg,#1d3b4d,#132633 65%)}
+.feature-icon{width:56px;height:56px;border:1px solid #b6c9bb48;border-radius:9px;background:#172832;display:grid;place-items:center;color:#dcbb88}
+.feature-icon svg{width:37px;height:37px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.feature-server .feature-icon{color:#8dcad9}
+.feature-category{font-size:9px;letter-spacing:.11em;color:#b0c7c8;display:block;margin:0 0 4px}
+.featured-project strong{display:block;font:600 clamp(20px,2.2vw,27px)/1.1 system-ui,sans-serif;letter-spacing:-.025em}
+.v17-featured .featured-project p{font:13px/1.4 system-ui,sans-serif;margin:5px 0;color:#cfddda}
+.featured-project small{display:block;font-size:11px;color:#e0c692;margin-top:5px}
+.feature-arrow{font-size:23px;color:#d4c39e;justify-self:end}
+.feature-walk{display:flex;align-items:center;gap:14px;margin-top:18px}
+.feature-route{display:flex;align-items:center;gap:13px;position:relative;flex-shrink:0}
+.feature-route:before{content:"";position:absolute;left:0;right:0;height:1px;background:#8eb2b4}
+.feature-route i{width:8px;height:8px;border:1px solid #abc2c0;background:#162b36;border-radius:50%;z-index:1}
+.feature-route i:first-child,.feature-route i:last-child{background:#e0ceaa;border-color:#e0ceaa}
+.v17-featured .feature-walk p{font-size:12px;line-height:1.45;margin:0;max-width:340px;color:#b6c8c9}
+.v17-directory{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:22px}
+.v17-directory h2{font-size:clamp(42px,5.8vw,75px);margin:8px 0 12px}
+.v17-directory p{max-width:690px;line-height:1.45}
+.v17-directory .directory-actions{justify-content:flex-end;max-width:275px;flex-shrink:0;margin:0}
+.v17-directory .directory-actions button,.skill-proof-grid button,.skill-proof-grid a,.contact-actions a{min-height:41px;padding:9px 14px;border:1px solid #a6bbb55b;border-radius:3px;background:#1b3541;color:#f3e2c0;font-size:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.portfolio-directory #directory-content .profile-inner{margin-top:20px}
+.v17-group-title{font-size:18px;margin:10px 0 13px;font-weight:650;color:#d5e2dc}
+#directory .project-list{gap:18px}
+#directory .index-card{padding:15px 18px 18px;border-radius:5px;min-width:0}
+#directory .index-card .project-contribution{font-size:13px;padding:9px 0;color:#c1dadb}
+.skill-evidence-v17{margin:24px 0 32px;padding:20px 0;border-top:1px solid #a4c8ce50;border-bottom:1px solid #a4c8ce50}
+.skill-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+.skill-proof-grid article{padding:16px;background:#122832;border:1px solid #93a9a760;border-radius:5px;display:flex;flex-direction:column;align-items:start}
+.skill-proof-grid h3{margin:8px 0;font-size:17px;color:#efe0b9}
+.skill-proof-grid p{font-size:13px;line-height:1.5;flex:1;color:#cedddc}
+.skill-proof-type{font-size:10px;letter-spacing:.1em;color:#b3ccc7}
+.skill-proof-grid button,.skill-proof-grid a{margin-top:10px}
+.v17-contact{max-width:1200px;margin:50px auto 0;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;padding:30px 0;border-top:1px solid #a4c8ce55}
+.v17-contact h2{font:400 clamp(27px,4vw,53px)/1.05 Georgia,serif;color:#e8d5b4;margin:12px 0}
+.v17-contact p{color:#c6d4d4;font-size:15px;line-height:1.5;max-width:660px}
+.v17-contact>div>span{font-size:10px;letter-spacing:.2em;color:#b2c9c6}
+.contact-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media(max-width:800px){.welcome{padding-top:27px}.welcome-grid{grid-template-columns:1fr;gap:24px}.welcome-copy h1{font-size:clamp(52px,12vw,77px)}.v17-featured{padding:15px 0 0;border-left:0;border-top:1px solid #a3bbbf55}.v17-featured h2{font-size:30px;margin:9px 0 14px}.featured-project{grid-template-columns:42px minmax(0,1fr) 15px;gap:11px;padding:11px 10px;min-height:94px}.feature-icon{width:42px;height:42px}.feature-icon svg{width:30px;height:30px}.featured-project strong{font-size:21px}.v17-featured .featured-project p{font-size:12px}.feature-category{font-size:8px}.feature-count{font-size:10px}.feature-walk{margin-top:11px}.v17-directory{align-items:flex-start;flex-direction:column;gap:5px}.v17-directory .directory-actions{justify-content:flex-start;max-width:100%}.v17-directory h2{font-size:40px}.v17-contact{grid-template-columns:1fr;margin-top:25px}.contact-actions{justify-content:flex-start}.skill-proof-grid{grid-template-columns:1fr}.featured-eyebrow{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.featured-project{transition:none}.featured-project:hover{transform:none}}
+
+@media(max-width:800px){
+  .welcome-copy .welcome-bio{font-size:13px;line-height:1.45}
+  .welcome-copy .welcome-facts{margin-top:10px}
+  .welcome-actions{margin-top:12px}
+  .welcome-instruction{margin-top:8px;font-size:11px}
+  .welcome-grid{gap:16px}
+  .v17-featured{padding-top:12px}
+  .v17-featured h2{font-size:26px;line-height:1.08}
+  .v17-featured .featured-project{min-height:85px;margin-bottom:8px}
+  .feature-walk{display:none}
+}

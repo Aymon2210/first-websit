@@ -1,0 +1,85 @@
+/* Tokyo After Hours / lived-in street rhythm. Foreground details are deliberately
+   small, hand-drawn CSS silhouettes, not additional full-screen overlays. */
+#street-foreground {
+  pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:-1;
+  contain:paint;isolation:isolate;
+}
+.street-prop{
+  display:block;position:absolute;left:0;bottom:13.5%;
+  transform:translate3d(var(--prop-x,-200px),0,0) translateX(-50%);
+  pointer-events:none;filter:drop-shadow(1px 2px 1px #07101b99);
+}
+.street-prop[hidden]{display:none!important}
+.street-prop.bollard {
+  width:clamp(8px,1.1vw,17px);height:clamp(16px,4.9vh,42px);
+  border-radius:44% 44% 5px 5px;
+  background:linear-gradient(90deg,#18212a 0%,#343a37 29%,#5b6158 44%,#353d3c 69%,#18242e);
+  border:1px solid #202b30;box-shadow:inset 0 -4px 0 #151d24;
+}
+.street-prop.bollard:before{
+  content:'';position:absolute;top:15%;height:10%;left:-1px;right:-1px;
+  border-radius:2px;background:linear-gradient(90deg,#5a4840,#c2a879 43%,#71614e);
+  box-shadow:0 1px 1px #100d0b;
+}
+.street-prop.bollard:after{
+  content:'';position:absolute;bottom:-3px;height:4px;left:-50%;right:-55%;border-radius:50%;
+  background:#121b238c;filter:blur(1px);z-index:-1;
+}
+.street-prop.planter {
+  width:clamp(36px,6vw,72px);height:clamp(12px,3.1vh,29px);
+  bottom:3%;border-radius:3px 3px 6px 6px;
+  border-top:3px solid #a1967473;
+  background:linear-gradient(165deg,#403c36,#252d2b 45%,#1a2227);
+  box-shadow:inset 0 0 0 1px #9c8d691f,0 2px 2px #0b172b85;
+}
+.street-prop.planter:before,.street-prop.planter:after{
+  content:'';position:absolute;bottom:82%;width:55%;height:clamp(15px,3.2vh,30px);
+  border-radius:48% 52% 38% 40%;background:radial-gradient(ellipse at 39% 30%,#52604e 0 18%,#3a4e42 35%,#253e36 64%,#1b302c 95%);
+  box-shadow:9px 2px 0 -3px #344b3f,-6px 4px 0 -4px #293f36;
+}
+.street-prop.planter:before{left:6%;transform:rotate(-10deg)}
+.street-prop.planter:after{right:1%;transform:rotate(8deg) scale(.89)}
+/* Keep other pedestrians in a slightly deeper perspective plane. The protagonist
+   is only naturally lit, with no outlines, glow, labels, or spotlight graphics. */
+#street-artwork .city-passers{z-index:-2}
+#street-artwork #walk-figure{z-index:-1}
+#street-artwork .walk-person{
+  filter:brightness(.99) saturate(.88) drop-shadow(1px 2px 1px #0b1523a0);
+}
+#walk-stage:is([data-place="dining"],[data-place="market"],[data-place="career"]) .walk-person{
+  filter:brightness(1.02) saturate(.87) sepia(.045) drop-shadow(1px 2px 1px #140f13a0);
+}
+#walk-stage:is([data-place="network"],[data-place="financial"],[data-place="electronics"]) .walk-person{
+  filter:brightness(.97) saturate(.83) drop-shadow(1px 2px 1px #061420a0);
+}
+#street-artwork .walk-shadow{opacity:.76;height:2.3%;filter:blur(1.5px)}
+/* The existing signs and reflected lights grow only slightly as one arrives. */
+#walk-stage .shop-bloom{
+  opacity:calc(.31 + var(--arrival-light,0));transition:opacity .48s ease-out;
+}
+#walk-stage:is([data-place="residential"],[data-place="property"],[data-place="river"],[data-place="river-bridge"],[data-place="river-park"],[data-place="river-end"]) .shop-bloom{
+  opacity:.19;
+}
+@media(max-width:650px){
+  .street-prop.bollard{height:clamp(14px,3.8vh,25px);width:9px}
+  .street-prop.planter{width:34px;height:14px}
+  .street-prop.planter:before,.street-prop.planter:after{height:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  #walk-stage .shop-bloom{transition:none}
+}
+/* Matching small fallback art is intentionally much lighter than loading all
+   three original panoramas at first paint. It fills the exact same image box. */
+.street-plate:nth-of-type(1){background-image:none!important}
+.street-plate:nth-of-type(2){background-image:url('preview-central-v16.webp')!important}
+.street-plate:nth-of-type(3){background-image:url('preview-east-v16.webp')!important}
+.street-plate:nth-of-type(4){background-image:url('preview-river-v12.webp')!important}
+.street-plate {background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
+#walk-stage:not(.street-active) .city-npc::before,
+#walk-stage:not(.street-active) .city-vehicle::before,
+#walk-stage:not(.street-active) .walk-person,
+#walk-stage:not(.street-active) .rail-window img,
+#walk-stage:not(.street-active) .shop-bloom,
+#walk-stage:not(.street-active) .steam-column i {
+  animation-play-state:paused!important;
+}
