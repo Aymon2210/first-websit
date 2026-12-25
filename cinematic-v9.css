@@ -1,0 +1,119 @@
+/* Scene-first chapter presentation. The city stays visible; evidence is a
+   deliberate choice rather than an overlay that follows the character. */
+.walk-scroller{scroll-snap-type:none}
+.walk-snap{scroll-snap-align:none}
+.walk-layer{transform-origin:50% 49%}
+.walk-person{transform:translateY(var(--gait-bob,0px));filter:brightness(.83) saturate(.75) drop-shadow(1px 2px 2px #070e17aa)}
+.walk-shadow{left:20%;right:19%;height:3.5%;bottom:0;opacity:.9;filter:blur(2px);background:#030910cc}
+.walk-reflection{opacity:.075;filter:blur(2px) saturate(.6)}
+.walk-weather,.city-atmosphere{will-change:auto}
+.walk-intro{top:clamp(76px,10vh,100px);max-width:min(390px,42vw)}
+.walk-intro h1{font-size:clamp(45px,5.5vw,78px);margin:7px 0 9px;line-height:1.02}
+.walk-role{font-size:clamp(16px,1.45vw,22px)}
+.walk-education{margin:8px 0 0}
+.walk-intro .walk-introduction{font-size:13px;max-width:300px;margin-top:8px}
+.hero-quick{margin-top:10px}
+.quick-projects{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}
+.quick-projects button{padding:7px 14px;min-width:90px;min-height:37px;background:#141e2bcf}
+.quick-projects small{display:none}
+.quick-links{gap:14px}
+.walk-start{margin-top:12px}
+.walk-start small{display:none}
+.walk-start .walk-scroll-symbol{display:none}
+.walk-tour-control{margin-left:6px;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;gap:6px;padding:8px 13px;font-size:12px;font-weight:750;background:#1b2935e8;border:1px solid #c9d0c38c;border-radius:4px;color:#f4e6cd}
+.walk-start{display:inline-flex;min-height:42px}
+.walk-discovery,.walk-discovery[data-side="right"]{top:clamp(78px,11vh,130px);padding:14px;width:min(320px,37vw);background:linear-gradient(125deg,#131e2ae8,#18212bd9);border:1px solid color-mix(in srgb,var(--destination-accent) 72%,transparent);border-left:3px solid var(--destination-accent);border-radius:3px;box-shadow:0 5px 24px #02051099,0 0 14px color-mix(in srgb,var(--destination-accent) 14%,transparent);pointer-events:auto}
+.walk-discovery h2{font:500 clamp(23px,2.5vw,35px)/1.12 Georgia,serif;margin:4px 0 8px;color:#ffefd6}
+.walk-discovery .walk-kicker{font-size:10px;letter-spacing:.1em}
+.walk-discovery .walk-visit{min-height:40px;margin:0;padding:8px 11px;font-size:12px}
+.walk-discovery .walk-summary-toggle{font-size:11px;font-weight:650;cursor:pointer;color:#c8dbe2;min-height:36px;display:flex;align-items:center;gap:5px;list-style:none}
+.walk-summary-toggle:before{content:'+';font-size:17px}.walk-summary[open] .walk-summary-toggle:before{content:'−'}
+.walk-summary{margin-top:2px;max-height:48vh;overflow:auto;overscroll-behavior:contain}
+.walk-summary:not([open]){overflow:visible}
+.walk-discovery .walk-summary p{font-size:13px;line-height:1.4;margin:2px 0 7px}
+.walk-discovery .walk-tech{gap:4px}
+.walk-discovery .walk-tech span{font-size:10px;padding:3px 5px}
+.walk-discovery .walk-proof{font-size:11px;border:0;padding:0;margin:8px 0 4px;color:#e8d6b6}
+.walk-discovery .destination-mark,.walk-discovery .walk-caption{display:none}
+.walk-discovery .chapter-actions{display:flex;gap:9px;align-items:stretch}
+.walk-controls{gap:7px}.walk-controls #walk-tour{margin:0}
+.walk-controls #walk-instruction{flex:1}
+.walk-tour-icon{font-size:12px}
+.walk-footer{max-width:560px}
+.walk-intro .quick-label{font-size:10px}
+.world .bg{background-position:center center}
+.world.scene-peek .shade{background:linear-gradient(180deg,#07101a36,transparent 25%,transparent 72%,#071019a5)}
+.world.scene-peek .bg.on{transform:scale(1.035);filter:none}
+.world.scene-peek .interior,.world.scene-peek .case-detail{visibility:hidden;pointer-events:none}
+.world.scene-peek .interior>*,.world.scene-peek .case-detail>*{pointer-events:none}
+.scene-dock{position:absolute;z-index:15;left:clamp(14px,4vw,55px);bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;max-width:calc(100% - 28px);color:#f6e9d2;background:#0c1924e8;border:1px solid #d0b991a8;border-left:3px solid #dfc290;border-radius:4px;box-shadow:0 5px 28px #0008;padding:10px 12px}
+.scene-dock small{display:block;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#ccc0a3}
+.scene-dock b{font:500 21px/1.2 Georgia,serif;display:block}
+.scene-dock button{background:#e2caa0;color:#19232b;border:1px solid #e2caa0;padding:10px 13px;min-height:42px;white-space:nowrap;font-size:12px;font-weight:750;border-radius:3px}
+.world:not(.scene-peek) .scene-dock{left:clamp(14px,4vw,55px);bottom:max(18px,env(safe-area-inset-bottom));padding:5px;gap:0;background:#102330bf;border:0;box-shadow:none}
+.world:not(.scene-peek) .scene-dock>div{display:none}
+.world:not(.scene-peek) .scene-dock button{background:#172b36e8;color:#e7d8b9;border-color:#bda9839c}
+.world:not(.scene-peek) .interior{animation:interior-slide .38s cubic-bezier(.17,.7,.23,1) both}
+@keyframes interior-slide{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.world .case-detail{animation:interior-slide .35s ease both}
+@media(min-width:801px){
+ .world .interior:not(.story):not(.dossier) .glass{width:min(46vw,650px);max-height:calc(100dvh - 140px)}
+ .world .dossier .paper{width:min(51vw,730px);max-height:calc(100dvh - 140px)}
+ .world .case-sheet{width:min(54vw,770px)}
+ .world .case-detail{background:linear-gradient(90deg,transparent 38%,#0a101d3b)}
+}
+@media(max-width:800px){
+ .walk-intro{top:clamp(57px,8vh,77px);left:16px;right:16px;width:min(340px,calc(100% - 32px));max-width:none}
+ .walk-intro h1{font-size:clamp(31px,9vw,42px);margin:4px 0}
+ .walk-role{font-size:15px;max-width:320px}
+ .walk-education{font-size:11px;margin:6px 0 0}
+ .walk-intro .walk-introduction{display:none}
+ .hero-quick{margin-top:8px}
+ .quick-projects button{font-size:12px;padding:6px 12px;min-height:35px}
+ .quick-links a{font-size:11px}
+ .walk-start,.walk-tour-control{margin-top:9px;padding:7px 10px;min-height:38px;font-size:11px}
+ .walk-start{margin-right:0}
+ .walk-discovery,.walk-discovery[data-side="right"]{top:clamp(58px,8vh,80px);left:15px;right:auto;width:min(286px,calc(100% - 30px));padding:10px 12px}
+ .walk-discovery[data-side="right"]{left:auto;right:15px}
+ .walk-discovery h2{font-size:clamp(24px,6.5vw,31px);margin:4px 0 8px}
+ .walk-discovery .walk-kicker{font-size:9px}
+ .walk-discovery .walk-visit{min-height:36px;padding:7px 9px;font-size:11px}
+ .walk-summary-toggle{min-height:32px}
+ .walk-footer{max-width:none}
+ .walk-location span:last-child{white-space:nowrap}
+ .walk-controls #walk-tour{padding:7px 9px;min-height:36px;white-space:nowrap}
+ .walk-controls #walk-instruction{font-size:10px}
+ .world .bg{background-size:cover!important;background-position:center center!important}
+ .world .interior,.world .case-detail{align-items:flex-end;justify-content:center;padding:64px 10px max(66px,calc(env(safe-area-inset-bottom) + 60px));overflow:hidden}
+ .world .interior:not(.story):not(.dossier) .glass,.world .story .glass,.world .dossier .paper{width:100%;max-width:600px;max-height:min(57dvh,calc(100dvh - 135px));margin:0;overflow:auto;overscroll-behavior:contain}
+ .world .case-detail{background:none}
+ .world .case-sheet{width:100%;max-height:min(65dvh,calc(100dvh - 135px));overflow:auto;overscroll-behavior:contain}
+ .world .scene-dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;justify-content:space-between;padding:8px 10px}
+ .world .scene-dock b{font-size:19px}
+ .world .scene-dock button{font-size:11px;padding:8px 12px;min-height:38px}
+ .world:not(.scene-peek) .scene-dock{left:12px;right:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:800px) and (max-height:520px){
+ .walk-intro{top:53px}.walk-intro .walk-education{font-size:10px}
+ .walk-intro .quick-label{display:none}.quick-links{gap:10px}
+ .walk-discovery,.walk-discovery[data-side="right"]{top:54px}
+ .walk-summary{max-height:28vh}
+ .walk-controls #walk-instruction{display:none}
+}
+@media(prefers-reduced-motion:reduce){.world .interior,.world .case-detail{animation:none!important}}
+.walk-stage[data-stop="0"] #walk-tour{display:none}
+.walk-stage[data-place="dining"] .walk-person,.walk-stage[data-place="market"] .walk-person{filter:brightness(.86) saturate(.76) sepia(.13) drop-shadow(1px 2px 2px #170f14b0)}
+.walk-stage:is([data-place="network"],[data-place="financial"],[data-place="electronics"]) .walk-person{filter:brightness(.81) saturate(.67) drop-shadow(1px 2px 2px #071625b8)}
+.walk-stage[data-place="career"] .walk-person{filter:brightness(.84) saturate(.73) drop-shadow(1px 2px 2px #0c071faa)}
+.walk-person{transition:filter .6s ease}
+@media(max-width:360px){body:has(#back:not([hidden])) .brand{max-width:54px}.nav{gap:3px}.nav button{padding:7px 6px}.nav-cv{padding:8px 5px}}
+/* Framing follows the meaningful subjects instead of cutting the center of a
+   wide illustration. Portrait users see the restaurant crew and server racks. */
+@media(max-width:800px){
+ .world[data-scene="restaurant"] .bg{background-position:18% center!important}
+ .world[data-scene="server"] .bg{background-position:24% center!important}
+ .world[data-scene="grocer"] .bg{background-position:15% center!important}
+ .world[data-scene="career"] .bg{background-position:24% center!important}
+ .world[data-scene="skills"] .bg,.world[data-scene="library"] .bg,.world[data-scene="analytics"] .bg,.world[data-scene="property"] .bg{background-position:19% center!important}
+ .world[data-scene="about"] .bg{background-position:37% center!important}
+}
