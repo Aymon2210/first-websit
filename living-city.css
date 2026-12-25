@@ -1,0 +1,53 @@
+/* Token of the same Tokyo universe: actual scene plates, independent weather and a smoother native scroll. */
+/* Proximity remains useful, but a strong wheel/touch fling is not forced onto every tick. */
+.walk-scroller{scroll-snap-type:y proximity}
+.walk-snap{scroll-snap-stop:normal}
+.walk-layer{visibility:hidden;opacity:0;z-index:-6;will-change:auto;transform-origin:50% 57%;backface-visibility:hidden}
+.walk-layer[data-layer="0"]{visibility:visible;opacity:1;z-index:-6}
+.city-atmosphere{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;isolation:isolate;--reflection:#e4b279;--ambient:#a5b9da}
+.city-atmosphere>div{position:absolute;pointer-events:none;transition:opacity .8s}
+.city-water-glints{inset:58% 0 0;opacity:.24;mix-blend-mode:screen;background:repeating-linear-gradient(175deg,transparent 0 38px,color-mix(in srgb,var(--reflection) 25%,transparent) 39px,transparent 41px 61px);mask-image:linear-gradient(0deg,#000 0%,#0006 52%,transparent 100%);animation:water-glints 6s ease-in-out infinite alternate}
+@keyframes water-glints{0%{transform:translate3d(0,4px,0);opacity:.10}100%{transform:translate3d(0,-5px,0);opacity:.26}}
+.city-ambient-glow{inset:0;opacity:.17;mix-blend-mode:screen;background:radial-gradient(ellipse at 22% 30%,var(--ambient),transparent 31%),radial-gradient(ellipse at 78% 40%,var(--reflection),transparent 24%);animation:ambient-breathe 11s ease-in-out infinite alternate}
+@keyframes ambient-breathe{from{opacity:.08;transform:scale(.98)}to{opacity:.20;transform:scale(1.02)}}
+.city-steam{top:54%;left:17%;height:95px;width:75px;opacity:0;filter:blur(6px);mix-blend-mode:screen}
+.city-steam i{position:absolute;width:28px;height:40px;background:radial-gradient(ellipse,#e4d9bd50,transparent 65%);border-radius:50%;bottom:0;left:25px;animation:steam-rise 4.3s linear infinite}
+.city-steam i:nth-child(2){animation-delay:-1.45s;left:9px}.city-steam i:nth-child(3){animation-delay:-2.8s;left:35px}
+@keyframes steam-rise{0%{transform:translate(0,0) scale(.55);opacity:0}18%{opacity:.75}85%{opacity:.22}100%{transform:translate(20px,-70px) scale(2.1);opacity:0}}
+.city-headlights{left:-25%;right:0;top:55%;height:16%;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 60%,#e6cb9a37,transparent 34%);animation:passing-light 13s linear infinite}
+@keyframes passing-light{0%,10%{transform:translateX(-70%);opacity:0}15%{opacity:.28}38%{transform:translateX(125%);opacity:0}100%{transform:translateX(125%);opacity:0}}
+.city-signals{inset:0;opacity:0}.city-signals i{position:absolute;height:3px;width:3px;border-radius:50%;background:#a3e4eb;box-shadow:0 0 7px 2px #76dcec70;animation:signal-breathe 4.8s ease-in-out infinite}.city-signals i:nth-child(1){left:75%;top:43%}.city-signals i:nth-child(2){left:81%;top:41%;animation-delay:-1.2s}.city-signals i:nth-child(3){left:68%;top:48%;animation-delay:-2.2s}
+@keyframes signal-breathe{0%,100%{opacity:.2}55%{opacity:.95}}
+.city-ripples{inset:64% 0 0;opacity:.50;mask-image:linear-gradient(0deg,#000,transparent 95%);mix-blend-mode:screen}
+.city-ripples i{position:absolute;left:28%;top:66%;height:8px;width:30px;border:1px solid #b6c2d766;border-radius:50%;animation:puddle-ripple 3.9s ease-out infinite}.city-ripples i:nth-child(2){left:67%;top:38%;animation-delay:-1.5s;width:23px}.city-ripples i:nth-child(3){left:85%;top:82%;animation-delay:-2.8s;width:34px}
+@keyframes puddle-ripple{0%{transform:scale(.1);opacity:0}16%{opacity:.6}100%{transform:scale(2);opacity:0}}
+.city-leaves{inset:0;opacity:0}.city-leaves i{position:absolute;left:10%;top:12%;width:6px;height:3px;border-radius:90% 10%;background:#bba77e;animation:falling-leaf 12s linear infinite;filter:blur(.25px)}.city-leaves i:nth-child(2){left:70%;top:18%;animation-delay:-4s}.city-leaves i:nth-child(3){left:45%;top:4%;animation-delay:-8s}.city-leaves i:nth-child(4){left:95%;top:30%;animation-delay:-2s}
+@keyframes falling-leaf{0%{transform:translate3d(-15px,-50px,0) rotate(-20deg);opacity:0}10%{opacity:.6}50%{transform:translate3d(46px,180px,0) rotate(130deg)}95%{opacity:.4}100%{transform:translate3d(-28px,480px,0) rotate(320deg);opacity:0}}
+.walk-stage[data-place="dining"] .city-atmosphere{--reflection:#f3ac6d;--ambient:#d5886a}
+.walk-stage[data-place="dining"] .city-steam{opacity:.6;left:18%;top:45%}
+.walk-stage[data-place="network"] .city-atmosphere,.walk-stage[data-place="electronics"] .city-atmosphere{--reflection:#8acbd6;--ambient:#70a7de}
+.walk-stage:is([data-place="network"],[data-place="electronics"]) .city-signals{opacity:.56}
+.walk-stage[data-place="market"] .city-atmosphere{--reflection:#d8c78a;--ambient:#92ad80}
+.walk-stage[data-place="market"] .city-steam{opacity:.35;left:23%;top:52%}
+.walk-stage[data-place="career"] .city-atmosphere{--reflection:#d6a6d3;--ambient:#9a83c8}
+.walk-stage[data-place="financial"] .city-atmosphere{--reflection:#c7d9e0;--ambient:#8faed8}
+.walk-stage[data-place="property"] .city-atmosphere{--reflection:#f1cb89;--ambient:#bac8aa}
+.walk-stage[data-place="property"] .city-leaves,.walk-stage[data-place="river"] .city-leaves{opacity:.65}
+.walk-stage[data-place="river"] .city-atmosphere{--reflection:#d2b6b2;--ambient:#8fa9ce}
+.walk-stage[data-place="river"] .city-water-glints{opacity:.38}
+.walk-stage[data-place="arrival"] .city-water-glints{opacity:.17}
+.walk-stage[data-place="dining"] .walk-weather,.walk-stage[data-place="market"] .walk-weather{opacity:.09}
+.walk-stage[data-place="river"] .walk-weather{opacity:.06}
+.walk-location span:first-child{max-width:75%;overflow-wrap:anywhere;line-height:1.35}
+.walk-location span:last-child{flex-shrink:0;white-space:nowrap}
+@media(max-width:800px){.city-steam{left:8%;top:58%;width:48px;filter:blur(4px)}.walk-stage[data-place="dining"] .city-steam{left:9%;top:57%}.walk-stage[data-place="market"] .city-steam{left:8%;top:56%}.city-signals{opacity:.38}.city-water-glints{inset:67% 0 0}.city-ambient-glow{opacity:.10}.walk-location span:first-child{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.city-atmosphere,.walk-weather{display:none!important}.walk-layer{transition:none!important}}
+/* In rail and busier districts, a brief reflected passing-light sweep follows the street, not the text/character. */
+.city-headlights{display:none}
+.walk-stage:is([data-place="arrival"],[data-place="network"],[data-place="electronics"],[data-place="financial"]) .city-headlights{display:block}
+.walk-stage[data-place="network"] .city-headlights{top:24%;height:8%;left:25%;right:0;transform-origin:75% 50%;background:radial-gradient(ellipse at 60% 45%,#f9e5a63e,transparent 40%);animation:rail-window-light 15s ease-in-out infinite}
+@keyframes rail-window-light{0%,20%{transform:translate3d(-65%,24px,0) rotate(-10deg);opacity:0}30%{opacity:.3}51%{transform:translate3d(65%,-28px,0) rotate(-10deg);opacity:0}100%{opacity:0}}
+.walk-stage[data-place="electronics"] .city-signals i:nth-child(1){left:25%;top:37%;background:#ffc1a3;box-shadow:0 0 9px 2px #ffb08370}
+.walk-stage[data-place="electronics"] .city-signals i:nth-child(2){left:83%;top:25%}
+.walk-stage[data-place="financial"] .city-ripples{opacity:.36}
+@media(max-width:800px){.walk-stage[data-place="network"] .city-headlights{top:32%}}
