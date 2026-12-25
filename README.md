@@ -2,7 +2,7 @@
 
 [Live portfolio](https://aymon2210.github.io/first-websit/) · [Project directory](https://aymon2210.github.io/first-websit/#projects) · [Career profile / printable CV](https://aymon2210.github.io/first-websit/recruiter.html) · [日本語](https://aymon2210.github.io/first-websit/recruiter.html?lang=ja)
 
-An illustrated, continuous side-scrolling Tokyo street, with four connected panoramic backgrounds and an eight-frame walking character. Native scroll or swipe moves the camera and character through twelve connected locations; an optional guided tour is available. Visitors encounter project overviews, motivation, technologies and animated workflows as they pass the relevant storefronts. A centralized demo directory includes four application demos and two research walkthroughs, with direct shortcuts to the main projects. The route continues along four riverside biography chapters, followed by an optional gentle blur transition back into the opening street. The career profile is available in English and Japanese, including a browser print/PDF layout.
+An illustrated, continuous side-scrolling Tokyo street, with four connected panoramic backgrounds with a single Tokyo Tower landmark and an eight-frame walking character. Native scroll or swipe moves the camera and character through twelve connected locations; an optional guided tour is available. Visitors encounter project overviews, motivation, technologies and animated workflows as they pass the relevant storefronts. A centralized demo directory includes four application demos and two research walkthroughs, with direct shortcuts to the main projects. The route continues along four riverside biography chapters, followed by an optional gentle blur transition back into the opening street. The career profile is available in English and Japanese, including a browser print/PDF layout.
 
 ## Projects
 
@@ -22,9 +22,10 @@ The website is buildless HTML/CSS/JavaScript, with no external JavaScript depend
 - `index.html`: semantic portfolio scenes and project details.
 - `portfolio.css`: original scene, typography and continuous-scroll styles.
 - `recruiter-upgrade.css`: destination-specific materials, quick project links, measured evidence UI, responsive and reduced-motion refinements.
+- `clear-street-v12.css`: separated scenic viewport and notes, independent project interior panels, cinema-only view, and separate header navigation.
 - `wide-city-v11.css`: wider road, enlarged protagonist, off-screen recycling pedestrians, vehicle/cycle lanes, extended riverside and accessible loop transition.
 - `continuous-street-v10.css`: connected street, separate scenery and dialogue layers, animated commuters and cats, lighting, steam and water, and accessible responsive layouts.
-- `portfolio-wide-v11.js`: native scroll-driven horizontal camera, scroll easing, distance-linked sprite gait, project routes and replays, guided tour, and demo library.
+- `portfolio-clear-v12.js`: native scroll-driven horizontal camera, scroll easing, distance-linked sprite gait, project routes and replays, guided tour, and demo library.
 - `panorama-*.webp`: coordinated side-on 1990s cel-anime-inspired street plates, optimized for web.
 - `side-walker*.webp`, `commuter-*-cycle.webp`, `cat-cycle.webp`: walk cycles and idle sprite. Original generated character and city art.
 - `incident-evidence.js`: data from [InfraWatch's measured incident lab](https://github.com/Aymon2210/infra-watch/tree/main/incident-lab), containing synthetic requests only. It is a recorded replay, not a live service.
