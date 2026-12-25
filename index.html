@@ -213,10 +213,10 @@ header{padding:13px 12px}.brand{font-size:10px;letter-spacing:.055em}
 .walk-research{background-image:url('walk-research.webp');opacity:0}
 .walk-river{background-image:url('walk-river.webp');opacity:0}
 .walk-tint{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,#0a11229c,transparent 24%,transparent 66%,#080e1dd0 100%),linear-gradient(90deg,#080f1b22,transparent 60%);pointer-events:none}
-.walk-stage[data-stop="0"] .walk-tint{background:linear-gradient(90deg,#0d1427c5,transparent 67%),linear-gradient(180deg,#0a112271,transparent 26%,transparent 69%,#080e1dd6 100%)}
+.walk-tint::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1427af,transparent 67%);opacity:var(--intro-shade,1);pointer-events:none}
 .walk-weather{position:absolute;inset:-40px;z-index:-2;pointer-events:none;opacity:.11;background:repeating-linear-gradient(112deg,transparent 0,transparent 98px,#c8dfed 99px,transparent 100px,transparent 199px);background-size:239px 260px;animation:walk-rain 1.4s steps(16,end) infinite}
 @keyframes walk-rain{to{background-position:-60px 260px}}
-.walk-figure{position:absolute;z-index:-1;left:var(--walker-x,50%);top:var(--walker-y,84%);height:var(--walker-h,240px);width:calc(var(--walker-h,240px)*.4666667);transform:translate(-50%,-100%);pointer-events:none;will-change:left,top,width,height;--walker-frame:0%}
+.walk-figure{position:absolute;z-index:-1;left:var(--walker-x,50%);top:var(--walker-y,84%);height:var(--walker-h,155px);width:calc(var(--walker-h,155px)*.4666667);transform:translate(-50%,-100%);pointer-events:none;will-change:left;--walker-frame:0%;contain:layout style}
 .walk-person,.walk-reflection{position:absolute;inset:0;background-image:url('walker-cycle.webp');background-size:800% 100%;background-repeat:no-repeat;background-position:var(--walker-frame) center}
 .walk-person{filter:brightness(.77) saturate(.88) drop-shadow(0 4px 4px #090b14a0);z-index:2}
 .walk-shadow{position:absolute;z-index:1;bottom:-1%;left:18%;right:18%;height:5%;background:#080a13ab;filter:blur(3px);border-radius:50%}
@@ -288,7 +288,7 @@ header{padding:13px 12px}.brand{font-size:10px;letter-spacing:.055em}
  .walk-footer{left:15px;right:15px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none}
  .walk-location{font-size:11px}.walk-location span:last-child{font-size:11px}
  .walk-controls span{font-size:11px}.walk-controls button{padding:7px 10px;font-size:11px}
- .walk-stage[data-stop="0"] .walk-tint{background:linear-gradient(180deg,#0c1426ab,transparent 47%,transparent 71%,#080f1be0)}
+ .walk-tint::after{background:linear-gradient(180deg,#0c142680,transparent 47%)}
  .walk-tint{background:linear-gradient(180deg,#0a12229c,transparent 22%,transparent 65%,#080f1bda)}
 }
 @media(max-width:800px) and (max-height:690px){
@@ -491,29 +491,37 @@ function paintWalk(){
  const pos=walkClamp(sc.scrollTop/walkUnit,0,8);walkP=pos;
  const a=Math.floor(pos),b=Math.min(8,a+1),frac=pos-a;
  let idx=walkClamp(Math.round(pos),0,8);const st=walkStops[idx];
- const group1=walkSmooth((pos-2.17)/.66),group2=walkSmooth((pos-4.17)/.66),group3=walkSmooth((pos-7.17)/.66);
- // Each backdrop is an independent painted stage. Successive layers crossfade during district crossings.
- const weights=[1-group1,group1*(1-group2),group2*(1-group3),group3];
- const intervals=[[0,2.8],[2.2,4.8],[4.2,7.8],[7.2,8]];
- const x=walkLerp(walkStops[a].x,walkStops[b].x,frac);
- const y=walkLerp(walkStops[a].y,walkStops[b].y,frac);
- const sz=walkLerp(walkStops[a].size,walkStops[b].size,frac);
+ // One continuous camera and one actor; painted backdrops dissolve over an opaque base.
+ // The crossfade layer is revealed gradually over roughly one full scrolling interval.
+ const group1=walkSmooth((pos-1.91)/1.18),group2=walkSmooth((pos-3.91)/1.18),group3=walkSmooth((pos-6.85)/1.15);
+ const weights=[1,group1,group2,group3];
  const stage=$('#walk-stage'), isMobile=sc.clientWidth<=800;if(stage.scrollTop)stage.scrollTop=0;
+ const progress=pos/8;
+ const routeTurn=group3;
+ // The canal path bends left; otherwise stay near the middle of the pavement.
+ const streetX=50+Math.sin(pos*Math.PI*.58)*1.35;
+ const x=walkLerp(streetX,isMobile?44:35,routeTurn);
+ const cameraScale=1.035+.115*progress;
+ const cameraPan=Math.sin(pos*.65)*(isMobile?.65:1.2);
+ const cameraY=-1.15*progress;
  $$('.walk-layer').forEach((layer,i)=>{
+  // Alpha compositing: never fade the outgoing layer to transparency underneath.
   layer.style.opacity=weights[i].toFixed(3);
-  const local=walkClamp((pos-intervals[i][0])/(intervals[i][1]-intervals[i][0]),0,1);
-  if(reduce)layer.style.transform='none';
-  else {
-   const scale=1.04+local*.20,pan=(50-x)*(isMobile?.13:.20);
-   layer.style.transform='translate3d('+pan.toFixed(2)+'%, '+(-local*1.1).toFixed(2)+'%,0) scale('+scale.toFixed(3)+')';
-  }
+  // All layers share the same camera coordinates, including during transitions.
+  layer.style.transform=reduce?'none':'translate3d('+cameraPan.toFixed(2)+'%, '+cameraY.toFixed(2)+'%,0) scale('+cameraScale.toFixed(3)+')';
  });
- const figure=$('#walk-figure');const frame=reduce?0:Math.floor(sc.scrollTop/18)%8;
- const gait=!reduce?Math.sin(frame*Math.PI/2)*.16:0;
+ stage.style.setProperty('--intro-shade',(1-walkSmooth(pos/.85)).toFixed(3));
+ const figure=$('#walk-figure');
+ // Distance walked is global, not reset at a stop or backdrop transition.
+ const frame=reduce?0:Math.floor(sc.scrollTop/18)%8;
+ const gait=reduce?0:Math.sin(frame*Math.PI/2)*.14;
  figure.style.setProperty('--walker-frame',(frame/7*100).toFixed(3)+'%');
- figure.style.setProperty('--walker-x',((reduce?st.x:x)+gait+(isMobile?walkSmooth((pos-7.17)/.66)*9:0)).toFixed(2)+'%');
- figure.style.setProperty('--walker-y',(reduce?st.y:y).toFixed(2)+'%');
- figure.style.setProperty('--walker-h',Math.round(Math.max(112,Math.min(isMobile?230:320,sc.clientHeight*(isMobile?.84:1)*sz)))+'px');
+ figure.style.setProperty('--walker-x',(x+gait).toFixed(2)+'%');
+ figure.style.setProperty('--walker-y',isMobile?'82.5%':'84%');
+ // Lock the silhouette to a single consistent size for this viewport.
+ // Only resizing the viewport changes the height, never navigation or scenery.
+ const height=walkClamp(sc.clientHeight*(isMobile?.195:.215),isMobile?96:122,isMobile?158:196);
+ figure.style.setProperty('--walker-h',Math.round(height)+'px');
  figure.dataset.frame=String(frame);
  $('#walk-progress-fill').style.width=(pos/8*100).toFixed(2)+'%';
  $('#walk-progress').setAttribute('aria-valuenow',pos.toFixed(2));
