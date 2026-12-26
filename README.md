@@ -118,3 +118,12 @@ Tapping the entry hint enables the manual street scroll without moving the
 character. A brief cue teaches the gesture and disappears on movement.
 Previous/Next move between stops independently of optional automatic walking.
 Autoplay starts only from the separate footer control and is paused by scrolling.
+
+
+### Evidence-first polish (v22)
+
+- Six project review sheets distinguish technical design, personal contribution, measured/illustrative evidence, and limitations. Reproduction steps link to the available source repositories; research without archived inputs is labeled accordingly.
+- Numbered chapters now include compact, evidence-labeled storefront previews; neighborhood details and pedestrian rhythm change without driving the visitor’s scrolling. Manual walking remains the default; auto walk is optional.
+- The welcome screen and archive provide direct case-study, source, CV (English/Japanese), and contact shortcuts. Switching languages preserves the current project or walk position.
+- Lower-resolution panoramas are promoted to full artwork when the visitor approaches; obsolete embedded backgrounds and superseded thumbnail fetches are removed, and offscreen animations pause. In isolated phone-sized local preview tests, the performance patch reduced decoded initial resource bytes from 2,836 KiB to 1,796 KiB; this is not a guaranteed public-network loading time or a measurement of all integrated v22 modules.
+- The release uses static GitHub Pages; the InfraWatch live Python reproduction stays local. Run `python verify-portfolio.py` and `node verify-room-state.cjs` for the static and scenario regression checks.
