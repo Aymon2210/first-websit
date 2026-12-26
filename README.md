@@ -112,3 +112,9 @@ The street has just a small initial tap-to-walk invitation that disappears
 on interaction. Automatic Start, Stop and Resume live below the scene in
 the walking footer, so nothing covers the street after the hint is dismissed.
 Manual scrolling and direct browsing remain available.
+
+### Scroll-first walking (v20)
+Tapping the entry hint enables the manual street scroll without moving the
+character. A brief cue teaches the gesture and disappears on movement.
+Previous/Next move between stops independently of optional automatic walking.
+Autoplay starts only from the separate footer control and is paused by scrolling.
