@@ -14,7 +14,7 @@
         [pair('Manager review', '管理者確認'), pair('Show gaps; compare and approve a plan', '不足を可視化し、案を比較・承認')]
       ],
       challenge: pair('A headcount is not coverage. The scheduler must never fill a station with somebody who cannot work it independently, even when the result leaves a shortage.','人数が足りても全ポジションが埋まるとは限りません。単独で担当できないスタッフを無理に配置せず、不足として示します。'),
-      role: pair('Defined the distinction between submitting shifts and station assignment, as well as station skill versus training status. The prototype is a two-person portfolio project.','勤務希望の申請と当日のポジション配置を区別し、習熟度と研修中の状態を別の条件として定義しました。成果は2人の共同開発です。'),
+      role: pair('Defined the distinction between submitting shifts and station assignment, as well as station skill versus training status. The prototype is an independent portfolio project.','勤務希望の申請と当日のポジション配置を区別し、習熟度と研修中の状態を別の条件として定義しました。個人制作のプロトタイプです。'),
       proof: {
         value: '24/24 → 15/24', caption: pair('Recorded CLI baseline vs five absences: covered worker-slots out of 24 (not people). 39 Python tests; 72 browser/Python scenario comparisons.','CLIの記録：通常24枠、5名欠勤で15枠を充足（人数ではなく計24の人員枠）。Pythonテスト39件、ブラウザ・Python比較72件。')
       },
@@ -28,18 +28,18 @@
       flow: [
         [pair('Local investigator','ローカル調査ツール'),pair('Synthetic HTTP activation + TCP probes','架空のHTTP有効化・TCP確認')],
         [pair('Activation gateway','有効化ゲートウェイ'),pair('Forward /register with request ID','同一リクエストIDで /register')],
-        [pair('Registry + SQLite','登録サービス・SQLite'),pair('Commit a record or log a real error','書き込み、または実測エラー')],
+        [pair('Two registry replicas + SQLite','2つのレジストリ・SQLite'),pair('Commit a record or log a real error','書き込み、または実測エラー')],
         [pair('Correlate & verify','紐付け・復旧確認'),pair('Join logs; check HTTP and persisted row','ログ・HTTP・保存済み行を照合')]
       ],
       challenge: pair('A successful TCP connection does not establish application health. A 503 with both probes reachable needs log correlation, not a guessed network diagnosis.','TCP接続が成功してもアプリケーションの正常性は判断できません。TCPが通る状態で503が出たら、原因を推測せずログを照合します。'),
-      role: pair('Design emphasis: diagnose why a service failed, not only whether it responded; use observed probes, correlated request IDs and persisted data as evidence. The lab is a two-person learning project, not a production system.','設計で重視したのは、応答有無だけでなく障害の理由を調べること。実測プローブ・リクエストID・保存データを証拠に使う2人の学習用プロジェクトです。'),
+      role: pair('Design emphasis: diagnose why a service failed, not only whether it responded; use observed probes, correlated request IDs and persisted data as evidence. The lab is an independent learning project, not a production system.','設計で重視したのは、応答有無だけでなく障害の理由を調べること。実測プローブ・リクエストID・保存データを証拠に使う個人学習用プロジェクトです。'),
       proof: {
-        value: '503 → 200', caption: pair('Measured SQLite-lock drill: TCP remained reachable, registry log identified the lock, then a successful request and persisted database row verified recovery.','SQLiteロック障害時、TCPは到達可能。登録ログでロックを確認し、解除後の成功応答とDB保存行により復旧を検証。')
+        value: '14/14', caption: pair('In controlled 2.0 trials, all faults were classified and recovered. Stopped replica: 8/16 successful requests without retry, 16/16 with retry. The original 503 → 200 SQLite-lock drill remains available.','2.0の障害試験14件すべてで分類と復旧確認。レプリカ停止時、リトライなし8/16件、あり16/16件の成功。旧版のSQLiteロック試験も公開しています。')
       },
-      read: pair('Requires Python 3.12; no external packages. This runs isolated, loopback-only services and a temporary local database. Stop with Ctrl+C; never expose the service to the internet.','Python 3.12が必要。外部ライブラリは不要です。ループバック限定のサービスと一時DBを実行します。Ctrl+Cで停止し、外部ネットワークには公開しないでください。'),
-      cmd: 'git clone https://github.com/Aymon2210/infra-watch.git\ncd infra-watch/incident-lab\npython investigate.py --output evidence-local.json\npython -m unittest -v test_lab\npython -m unittest -v test_workbench\npython workbench.py',
-      alternative: pair('Open http://127.0.0.1:4173/ after starting the local workbench, choose the SQLite write-lock drill, investigate and restore. The public Pages demo only replays recorded measurements; run locally to create a new measurement.','ローカル版起動後 http://127.0.0.1:4173/ を開き、SQLiteの書き込みロックを発生させ、調査・復旧します。公開版は実測結果の再生のみ。新しい実測値はローカル版で取得できます。'),
-      links: [[pair('Recorded workbench','実測リプレイ'),'https://aymon2210.github.io/infra-watch/'],[pair('Measured report','測定レポート'),'https://aymon2210.github.io/infra-watch/evidence-report.html'],[pair('Reproduce and tests','再現手順・テスト'),'https://github.com/Aymon2210/infra-watch/tree/main/incident-lab']]
+      read: pair('Requires Python 3.12; no external packages. This runs isolated loopback-only service processes and a local database. Stop with Ctrl+C; never expose the service to the internet.','Python 3.12が必要。外部ライブラリは不要です。ループバック限定のサービスとローカルDBを実行します。Ctrl+Cで停止し、外部ネットワークには公開しないでください。'),
+      cmd: 'git clone https://github.com/Aymon2210/infra-watch.git\ncd infra-watch/reliability-lab\npython server.py',
+      alternative: pair('Open http://127.0.0.1:4174/ after starting the local workbench, choose the SQLite write-lock drill, investigate and restore. The public Pages demo only replays recorded measurements; run locally to create a new measurement.','ローカル版起動後 http://127.0.0.1:4174/ を開き、SQLiteの書き込みロックを発生させ、調査・復旧します。公開版は実測結果の再生のみ。新しい実測値はローカル版で取得できます。'),
+      links: [[pair('Reliability lab 2.0','信頼性ラボ 2.0'),'https://aymon2210.github.io/infra-watch/reliability-lab/'],[pair('Original v1 drill','旧版 v1 実測デモ'),'https://aymon2210.github.io/infra-watch/'],[pair('Reproduce and tests','再現手順・テスト'),'https://github.com/Aymon2210/infra-watch/tree/main/reliability-lab']]
     },
     grocer: {
       accent: '#91d6ae', badge: pair('Validated inventory logic','検証済み在庫処理'),
@@ -177,3 +177,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
